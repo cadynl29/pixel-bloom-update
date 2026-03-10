@@ -74,8 +74,9 @@ export default function Work({ homepageOnly = false }: WorkProps = {}) {
     return acc;
   }, {} as Record<string, typeof allProjects>);
 
-  const featuredProject = projects.find(p => p.featured);
-  const regularProjects = projects.filter(p => !p.featured);
+  // Always use the first project as the large hero card, rest go in the grid
+  const featuredProject = projects[0];
+  const regularProjects = projects.slice(1);
 
   return (
     <section className="py-16 md:py-32 bg-black text-white relative overflow-hidden">

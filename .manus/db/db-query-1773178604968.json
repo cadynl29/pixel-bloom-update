@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE portfolio SET image = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/belcola_belcola_dramatic_v3_71a1c174.png' WHERE title = 'Bel-Cola Dramatic Campaign';\nUPDATE portfolio SET image = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/belcola_magical_belcola_ad_v2_50056e19.png' WHERE title = 'Bel-Cola Magical Concept';\nUPDATE portfolio SET image = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/ems_IMG_0265.JPG_cc4806a5.jpeg' WHERE title = 'EMS Brand Photography';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user CTYjkG6bmwA9p97.9670b028ea2e --database 2zvbxz6M2EQhcapZ6N59e5 --execute UPDATE portfolio SET image = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/belcola_belcola_dramatic_v3_71a1c174.png' WHERE title = 'Bel-Cola Dramatic Campaign';\nUPDATE portfolio SET image = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/belcola_magical_belcola_ad_v2_50056e19.png' WHERE title = 'Bel-Cola Magical Concept';\nUPDATE portfolio SET image = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/ems_IMG_0265.JPG_cc4806a5.jpeg' WHERE title = 'EMS Brand Photography';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 471
+}
