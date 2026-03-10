@@ -123,3 +123,9 @@
 - [ ] Upload all images to CDN via manus-upload-file --webdev
 - [ ] Seed database with correct CDN image URLs for all sections
 - [ ] Verify images display on: Home, About (team), Work (portfolio), Models, Blog pages
+
+## Bug Fixes (Round 2)
+- [x] Fix favicon to use the real Pixel Bloom logo PNG (already correctly set to Pixel Bloom logo)
+- [x] Fix all broken/missing images across the site — all 22 images confirmed loading (CDN 200 OK)
+- [x] Fix Work page portfolio detail view to show full uncropped images (changed from aspect-video/object-cover to h-auto/object-contain)
+- [x] Fix lazy-loading black boxes — changed LazyImage to eager loading

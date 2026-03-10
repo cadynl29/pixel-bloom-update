@@ -18,7 +18,7 @@ export default function LazyImage({
     <img
       src={src}
       alt={alt}
-      loading="lazy"
+      loading="eager"
       decoding="async"
       className={cn("w-full h-full object-cover", className)}
       {...props}

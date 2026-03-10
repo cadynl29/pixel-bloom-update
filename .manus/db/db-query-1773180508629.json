@@ -1,0 +1,60 @@
+{
+  "query": "SELECT id, title, image FROM portfolio ORDER BY id LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user CTYjkG6bmwA9p97.9670b028ea2e --database 2zvbxz6M2EQhcapZ6N59e5 --execute SELECT id, title, image FROM portfolio ORDER BY id LIMIT 10;",
+  "rows": [
+    {
+      "id": "60001",
+      "title": "Bel-Cola Dramatic Campaign",
+      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/belcola_belcola_dramatic_v3_71a1c174.png"
+    },
+    {
+      "id": "60002",
+      "title": "Bel-Cola Magical Concept",
+      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/belcola_magical_belcola_ad_v2_50056e19.png"
+    },
+    {
+      "id": "60003",
+      "title": "Munchee Chocolate Chip Cookies",
+      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/munchee_6473237a.png"
+    },
+    {
+      "id": "60004",
+      "title": "Geppetto Gelato Brand Campaign",
+      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/geppetto_IMG_8248_734dd8f5.JPG"
+    },
+    {
+      "id": "60005",
+      "title": "EMS Brand Photography",
+      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/ems_IMG_0265.JPG_cc4806a5.jpeg"
+    },
+    {
+      "id": "60006",
+      "title": "Vexora Tech Logo",
+      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/logo_01_vexora_tech_4e3f31a1.png"
+    },
+    {
+      "id": "60007",
+      "title": "Lumina Creative Logo",
+      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/logo_02_lumina_creative_bdda965b.png"
+    },
+    {
+      "id": "60008",
+      "title": "Zenith Fitness Logo",
+      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/logo_03_zenith_fitness_3996aafc.png"
+    },
+    {
+      "id": "60009",
+      "title": "Pulse Digital Logo",
+      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/logo_05_pulse_digital_5651fe49.png"
+    },
+    {
+      "id": "60010",
+      "title": "Nova Labs Logo",
+      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/logo_06_nova_labs_45c201a0.png"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\timage\n60001\tBel-Cola Dramatic Campaign\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/belcola_belcola_dramatic_v3_71a1c174.png\n60002\tBel-Cola Magical Concept\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/belcola_magical_belcola_ad_v2_50056e19.png\n60003\tMunchee Chocolate Chip Cookies\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/munchee_6473237a.png\n60004\tGeppetto Gelato Brand Campaign\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/geppetto_IMG_8248_734dd8f5.JPG\n60005\tEMS Brand Photography\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/ems_IMG_0265.JPG_cc4806a5.jpeg\n60006\tVexora Tech Logo\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/logo_01_vexora_tech_4e3f31a1.png\n60007\tLumina Creative Logo\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/logo_02_lumina_creative_bdda965b.png\n60008\tZenith Fitness Logo\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/logo_03_zenith_fitness_3996aafc.png\n60009\tPulse Digital Logo\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/logo_05_pulse_digital_5651fe49.png\n60010\tNova Labs Logo\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/logo_06_nova_labs_45c201a0.png\n",
+  "stderr": "",
+  "execution_time_ms": 344
+}

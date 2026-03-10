@@ -56,11 +56,11 @@ export default function PortfolioDetail() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
               <div className="lg:col-span-2">
-                <div className="aspect-video overflow-hidden bg-secondary mb-8">
-               {project.image ? (
-                    <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+                <div className="overflow-hidden bg-secondary mb-8 rounded-sm">
+                  {project.image ? (
+                    <img src={project.image} alt={project.title} className="w-full h-auto object-contain" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-muted-foreground">No Image</div>
+                    <div className="w-full aspect-video flex items-center justify-center text-muted-foreground">No Image</div>
                   )}
                 </div>
                 {project.description && (
