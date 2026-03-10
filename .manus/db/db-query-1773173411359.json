@@ -1,0 +1,9 @@
+{
+  "query": "SELECT id, title, category, image, featured FROM portfolio LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user CTYjkG6bmwA9p97.9670b028ea2e --database 2zvbxz6M2EQhcapZ6N59e5 --execute SELECT id, title, category, image, featured FROM portfolio LIMIT 10;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 55
+}

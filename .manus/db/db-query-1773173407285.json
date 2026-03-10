@@ -1,0 +1,46 @@
+{
+  "query": "SELECT 'portfolio' as tbl, COUNT(*) as cnt FROM portfolio;\nSELECT 'team' as tbl, COUNT(*) as cnt FROM team;\nSELECT 'testimonials' as tbl, COUNT(*) as cnt FROM testimonials;\nSELECT 'models' as tbl, COUNT(*) as cnt FROM models;\nSELECT 'blog' as tbl, COUNT(*) as cnt FROM blog;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user CTYjkG6bmwA9p97.9670b028ea2e --database 2zvbxz6M2EQhcapZ6N59e5 --execute SELECT 'portfolio' as tbl, COUNT(*) as cnt FROM portfolio;\nSELECT 'team' as tbl, COUNT(*) as cnt FROM team;\nSELECT 'testimonials' as tbl, COUNT(*) as cnt FROM testimonials;\nSELECT 'models' as tbl, COUNT(*) as cnt FROM models;\nSELECT 'blog' as tbl, COUNT(*) as cnt FROM blog;",
+  "rows": [
+    {
+      "tbl": "portfolio",
+      "cnt": "0"
+    },
+    {
+      "tbl": "tbl",
+      "cnt": "cnt"
+    },
+    {
+      "tbl": "team",
+      "cnt": "0"
+    },
+    {
+      "tbl": "tbl",
+      "cnt": "cnt"
+    },
+    {
+      "tbl": "testimonials",
+      "cnt": "0"
+    },
+    {
+      "tbl": "tbl",
+      "cnt": "cnt"
+    },
+    {
+      "tbl": "models",
+      "cnt": "0"
+    },
+    {
+      "tbl": "tbl",
+      "cnt": "cnt"
+    },
+    {
+      "tbl": "blog",
+      "cnt": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "tbl\tcnt\nportfolio\t0\ntbl\tcnt\nteam\t0\ntbl\tcnt\ntestimonials\t0\ntbl\tcnt\nmodels\t0\ntbl\tcnt\nblog\t0\n",
+  "stderr": "",
+  "execution_time_ms": 76
+}

@@ -1,0 +1,80 @@
+{
+  "query": "SELECT * FROM testimonials LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user CTYjkG6bmwA9p97.9670b028ea2e --database 2zvbxz6M2EQhcapZ6N59e5 --execute SELECT * FROM testimonials LIMIT 5;",
+  "rows": [
+    {
+      "id": "1",
+      "name": "Sarah Mitchell",
+      "role": "CMO",
+      "company": "Lumina Fashion",
+      "content": "Pixel Bloom transformed our brand identity with their exceptional creative vision. The video campaign they produced exceeded all expectations and drove a 300% increase in engagement.",
+      "rating": "5",
+      "photo": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/team-1_11e47d75.jpg",
+      "project": "Lumina Fashion Week Campaign",
+      "active": "1",
+      "sort_order": "1",
+      "created_at": "2026-03-10 20:11:41",
+      "updated_at": "2026-03-10 20:11:41"
+    },
+    {
+      "id": "2",
+      "name": "Marcus Chen",
+      "role": "Founder & CEO",
+      "company": "Quantum X",
+      "content": "Working with Pixel Bloom was a game-changer for our product launch. Their strategic approach and production quality helped us make a massive impact in a crowded market.",
+      "rating": "5",
+      "photo": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/team-2_52869be3.jpg",
+      "project": "Quantum X Launch Event",
+      "active": "1",
+      "sort_order": "2",
+      "created_at": "2026-03-10 20:11:41",
+      "updated_at": "2026-03-10 20:11:41"
+    },
+    {
+      "id": "3",
+      "name": "Elena Rodriguez",
+      "role": "Brand Director",
+      "company": "Solstice Lifestyle",
+      "content": "The team at Pixel Bloom doesn't just execute—they innovate. Their multi-platform campaign captured our brand essence perfectly and resonated with our audience authentically.",
+      "rating": "5",
+      "photo": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/team-3_16e780c8.jpg",
+      "project": "Solstice Lifestyle Brand Campaign",
+      "active": "1",
+      "sort_order": "3",
+      "created_at": "2026-03-10 20:11:41",
+      "updated_at": "2026-03-10 20:11:41"
+    },
+    {
+      "id": "4",
+      "name": "Kwame Asante",
+      "role": "CEO",
+      "company": "Asante Group",
+      "content": "Pixel Bloom transformed our brand identity completely. Their strategic approach to storytelling helped us connect with our audience on a deeper level. Highly recommended!",
+      "rating": "5",
+      "photo": "NULL",
+      "project": "NULL",
+      "active": "1",
+      "sort_order": "4",
+      "created_at": "2026-03-10 20:11:41",
+      "updated_at": "2026-03-10 20:11:41"
+    },
+    {
+      "id": "5",
+      "name": "Ama Serwaa",
+      "role": "Creative Director",
+      "company": "Serwaa Fashion",
+      "content": "The video production quality exceeded our expectations. The team understood our vision perfectly and delivered content that truly represents our brand.",
+      "rating": "5",
+      "photo": "NULL",
+      "project": "NULL",
+      "active": "1",
+      "sort_order": "5",
+      "created_at": "2026-03-10 20:11:41",
+      "updated_at": "2026-03-10 20:11:41"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\trole\tcompany\tcontent\trating\tphoto\tproject\tactive\tsort_order\tcreated_at\tupdated_at\n1\tSarah Mitchell\tCMO\tLumina Fashion\tPixel Bloom transformed our brand identity with their exceptional creative vision. The video campaign they produced exceeded all expectations and drove a 300% increase in engagement.\t5\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/team-1_11e47d75.jpg\tLumina Fashion Week Campaign\t1\t1\t2026-03-10 20:11:41\t2026-03-10 20:11:41\n2\tMarcus Chen\tFounder & CEO\tQuantum X\tWorking with Pixel Bloom was a game-changer for our product launch. Their strategic approach and production quality helped us make a massive impact in a crowded market.\t5\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/team-2_52869be3.jpg\tQuantum X Launch Event\t1\t2\t2026-03-10 20:11:41\t2026-03-10 20:11:41\n3\tElena Rodriguez\tBrand Director\tSolstice Lifestyle\tThe team at Pixel Bloom doesn't just execute—they innovate. Their multi-platform campaign captured our brand essence perfectly and resonated with our audience authentically.\t5\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029840179/2zvbxz6M2EQhcapZ6N59e5/team-3_16e780c8.jpg\tSolstice Lifestyle Brand Campaign\t1\t3\t2026-03-10 20:11:41\t2026-03-10 20:11:41\n4\tKwame Asante\tCEO\tAsante Group\tPixel Bloom transformed our brand identity completely. Their strategic approach to storytelling helped us connect with our audience on a deeper level. Highly recommended!\t5\tNULL\tNULL\t1\t4\t2026-03-10 20:11:41\t2026-03-10 20:11:41\n5\tAma Serwaa\tCreative Director\tSerwaa Fashion\tThe video production quality exceeded our expectations. The team understood our vision perfectly and delivered content that truly represents our brand.\t5\tNULL\tNULL\t1\t5\t2026-03-10 20:11:41\t2026-03-10 20:11:41\n",
+  "stderr": "",
+  "execution_time_ms": 53
+}

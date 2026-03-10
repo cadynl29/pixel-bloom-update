@@ -1,0 +1,82 @@
+{
+  "query": "SELECT COLUMN_NAME, DATA_TYPE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'models' ORDER BY ORDINAL_POSITION;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user CTYjkG6bmwA9p97.9670b028ea2e --database 2zvbxz6M2EQhcapZ6N59e5 --execute SELECT COLUMN_NAME, DATA_TYPE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'models' ORDER BY ORDINAL_POSITION;",
+  "rows": [
+    {
+      "COLUMN_NAME": "id",
+      "DATA_TYPE": "int"
+    },
+    {
+      "COLUMN_NAME": "name",
+      "DATA_TYPE": "varchar"
+    },
+    {
+      "COLUMN_NAME": "gender",
+      "DATA_TYPE": "enum"
+    },
+    {
+      "COLUMN_NAME": "height",
+      "DATA_TYPE": "varchar"
+    },
+    {
+      "COLUMN_NAME": "weight",
+      "DATA_TYPE": "varchar"
+    },
+    {
+      "COLUMN_NAME": "eye_color",
+      "DATA_TYPE": "varchar"
+    },
+    {
+      "COLUMN_NAME": "hair_color",
+      "DATA_TYPE": "varchar"
+    },
+    {
+      "COLUMN_NAME": "bust_chest",
+      "DATA_TYPE": "varchar"
+    },
+    {
+      "COLUMN_NAME": "waist",
+      "DATA_TYPE": "varchar"
+    },
+    {
+      "COLUMN_NAME": "shoe",
+      "DATA_TYPE": "varchar"
+    },
+    {
+      "COLUMN_NAME": "profile_image",
+      "DATA_TYPE": "text"
+    },
+    {
+      "COLUMN_NAME": "bio",
+      "DATA_TYPE": "text"
+    },
+    {
+      "COLUMN_NAME": "instagram",
+      "DATA_TYPE": "text"
+    },
+    {
+      "COLUMN_NAME": "active",
+      "DATA_TYPE": "tinyint"
+    },
+    {
+      "COLUMN_NAME": "featured",
+      "DATA_TYPE": "tinyint"
+    },
+    {
+      "COLUMN_NAME": "sort_order",
+      "DATA_TYPE": "int"
+    },
+    {
+      "COLUMN_NAME": "created_at",
+      "DATA_TYPE": "timestamp"
+    },
+    {
+      "COLUMN_NAME": "updated_at",
+      "DATA_TYPE": "timestamp"
+    }
+  ],
+  "messages": [],
+  "stdout": "COLUMN_NAME\tDATA_TYPE\nid\tint\nname\tvarchar\ngender\tenum\nheight\tvarchar\nweight\tvarchar\neye_color\tvarchar\nhair_color\tvarchar\nbust_chest\tvarchar\nwaist\tvarchar\nshoe\tvarchar\nprofile_image\ttext\nbio\ttext\ninstagram\ttext\nactive\ttinyint\nfeatured\ttinyint\nsort_order\tint\ncreated_at\ttimestamp\nupdated_at\ttimestamp\n",
+  "stderr": "",
+  "execution_time_ms": 55
+}

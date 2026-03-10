@@ -1,0 +1,8 @@
+{
+  "query": "SELECT 'portfolio' as tbl, COUNT(*) as cnt, SUM(CASE WHEN image IS NOT NULL AND image != '' THEN 1 ELSE 0 END) as with_img FROM portfolio\nUNION ALL\nSELECT 'team', COUNT(*), SUM(CASE WHEN photo IS NOT NULL AND photo != '' THEN 1 ELSE 0 END) FROM team\nUNION ALL\nSELECT 'testimonials', COUNT(*), SUM(CASE WHEN photo IS NOT NULL AND photo != '' THEN 1 ELSE 0 END) FROM testimonials\nUNION ALL\nSELECT 'models', COUNT(*), SUM(CASE WHEN photo IS NOT NULL AND photo != '' THEN 1 ELSE 0 END) FROM models\nUNION ALL\nSELECT 'blog', COUNT(*), SUM(CASE WHEN image IS NOT NULL AND image != '' THEN 1 ELSE 0 END) FROM blog;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user CTYjkG6bmwA9p97.9670b028ea2e --database 2zvbxz6M2EQhcapZ6N59e5 --execute SELECT 'portfolio' as tbl, COUNT(*) as cnt, SUM(CASE WHEN image IS NOT NULL AND image != '' THEN 1 ELSE 0 END) as with_img FROM portfolio\nUNION ALL\nSELECT 'team', COUNT(*), SUM(CASE WHEN photo IS NOT NULL AND photo != '' THEN 1 ELSE 0 END) FROM team\nUNION ALL\nSELECT 'testimonials', COUNT(*), SUM(CASE WHEN photo IS NOT NULL AND photo != '' THEN 1 ELSE 0 END) FROM testimonials\nUNION ALL\nSELECT 'models', COUNT(*), SUM(CASE WHEN photo IS NOT NULL AND photo != '' THEN 1 ELSE 0 END) FROM models\nUNION ALL\nSELECT 'blog', COUNT(*), SUM(CASE WHEN image IS NOT NULL AND image != '' THEN 1 ELSE 0 END) FROM blog;",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 1: Unknown column 'photo' in 'field list'"
+  ]
+}

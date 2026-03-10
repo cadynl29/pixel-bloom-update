@@ -64,9 +64,17 @@ export default function Testimonials() {
               </p>
 
               <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#9B87B5] to-[#B8A5C9] flex items-center justify-center text-white font-semibold">
-                  {testimonial.name.charAt(0)}
-                </div>
+                {testimonial.photo ? (
+                  <img
+                    src={testimonial.photo}
+                    alt={testimonial.name}
+                    className="w-12 h-12 rounded-full object-cover flex-shrink-0"
+                  />
+                ) : (
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#9B87B5] to-[#B8A5C9] flex items-center justify-center text-white font-semibold flex-shrink-0">
+                    {testimonial.name.charAt(0)}
+                  </div>
+                )}
                 <div>
                   <p className="font-semibold text-gray-900">{testimonial.name}</p>
                   <p className="text-sm text-gray-600">

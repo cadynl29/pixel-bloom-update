@@ -116,3 +116,10 @@
 
 ## Testing
 - [x] 49 tests passing (routers.test.ts, auth.logout.test.ts, security.test.ts)
+
+## Image Fix Tasks
+- [ ] Audit database for portfolio, team, testimonials, models, blog image URLs
+- [ ] Check GitHub repo for seed data / original image assets
+- [ ] Upload all images to CDN via manus-upload-file --webdev
+- [ ] Seed database with correct CDN image URLs for all sections
+- [ ] Verify images display on: Home, About (team), Work (portfolio), Models, Blog pages
