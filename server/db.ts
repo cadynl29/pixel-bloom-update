@@ -1,11 +1,19 @@
-import { eq } from "drizzle-orm";
+import { eq, and, desc, asc, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import {
+  InsertUser, users,
+  bookings, exchangeRates, audioTracks, availabilitySlots,
+  portfolio, team, blog, caseStudies, services, testimonials,
+  settings, adminUsers, contactSubmissions, newsletterSubscribers,
+  productionServices, heroSections, contentBlocks, faqItems,
+  pricingPlans, socialLinks, menuItems, pageSections, siteSettings,
+  faqs, stats, processSteps, navigationItems, footerSections,
+  models, modelGallery,
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
@@ -89,4 +97,14 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Re-export schema tables and operators for use in routers
+export {
+  eq, and, desc, asc, sql,
+  bookings, exchangeRates, audioTracks, availabilitySlots,
+  portfolio, team, blog, caseStudies, services, testimonials,
+  settings, adminUsers, contactSubmissions, newsletterSubscribers,
+  productionServices, heroSections, contentBlocks, faqItems,
+  pricingPlans, socialLinks, menuItems, pageSections, siteSettings,
+  faqs, stats, processSteps, navigationItems, footerSections,
+  models, modelGallery,
+};

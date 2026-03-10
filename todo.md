@@ -1,0 +1,118 @@
+# Pixel Bloom - Official Website TODO
+
+## Core Setup
+- [x] GitHub repository cloned and all code integrated
+- [x] Project initialized with db, server, user features
+- [x] All dependencies installed (bcryptjs, etc.)
+- [x] TypeScript errors fixed (Markdown, AIChatBox, ComponentShowcase)
+- [x] Database migrations run (25+ tables created)
+- [x] Default admin user created (username: admin)
+
+## Database Schema (25+ tables)
+- [x] users
+- [x] bookings
+- [x] exchange_rates
+- [x] audio_tracks
+- [x] availability_slots
+- [x] portfolio
+- [x] team
+- [x] blog
+- [x] case_studies
+- [x] services
+- [x] testimonials
+- [x] settings
+- [x] admin_users
+- [x] contact_submissions
+- [x] newsletter_subscribers
+- [x] production_services
+- [x] hero_sections
+- [x] content_blocks
+- [x] faq_items
+- [x] pricing_plans
+- [x] social_links
+- [x] menu_items
+- [x] page_sections
+- [x] site_settings
+- [x] faqs
+- [x] stats
+- [x] process_steps
+- [x] navigation_items
+- [x] footer_sections
+- [x] models
+- [x] model_gallery
+
+## Server-Side Routers
+- [x] adminAuth router (JWT-based admin authentication)
+- [x] portfolio router
+- [x] blog router
+- [x] team router
+- [x] testimonials router
+- [x] contact router
+- [x] newsletter router
+- [x] productionServices router
+- [x] audioTracks router
+- [x] bookings router
+- [x] exchangeRate router
+- [x] cms router
+- [x] settings router
+- [x] services router
+- [x] upload router (S3 storage)
+- [x] caseStudies router
+- [x] models router
+
+## Public-Facing Pages (16 pages)
+- [x] Home page (split hero, services, portfolio grid, FAQ)
+- [x] About page
+- [x] Work/Portfolio page (filterable grid)
+- [x] Portfolio item detail page
+- [x] Services page
+- [x] Service detail page
+- [x] Models page (filterable by gender)
+- [x] Model detail page
+- [x] Blog page
+- [x] Blog post detail page
+- [x] Production Hub page (Photography, Video, Music tabs)
+- [x] Booking page
+- [x] Contact page
+- [x] Quiz page (8-question brand assessment)
+- [x] Case Studies page
+- [x] Case Study detail page
+- [x] Privacy Policy page
+- [x] Terms of Service page
+- [x] Cookie Policy page
+- [x] 404 Not Found page
+
+## Admin Panel (12 sections)
+- [x] Admin login page (JWT authentication)
+- [x] Admin dashboard
+- [x] Portfolio management
+- [x] Blog management
+- [x] Team management
+- [x] Testimonials management
+- [x] Models management (with gallery)
+- [x] Production services management
+- [x] Audio tracks management
+- [x] Bookings management
+- [x] CMS content management
+- [x] Settings management
+- [x] Contact submissions management
+
+## Features
+- [x] Image upload system (drag-and-drop, S3 storage)
+- [x] Background audio player
+- [x] Custom animated cursor
+- [x] Lazy-loading images
+- [x] Lightbox gallery viewer
+- [x] Mobile bottom tab navigation
+- [x] Newsletter subscription
+- [x] Contact form
+- [x] Booking system with pricing
+- [x] Exchange rate integration (GHS/USD)
+- [x] Brand quiz (8 questions)
+- [x] SEO optimization (meta tags, OG, Twitter Cards, JSON-LD)
+- [x] Dynamic sitemap.xml
+- [x] robots.txt
+- [x] Security hardening (Helmet, rate limiting, input sanitization)
+
+## Testing
+- [x] 49 tests passing (routers.test.ts, auth.logout.test.ts, security.test.ts)

@@ -1,0 +1,14 @@
+# Pixel Bloom - Creative Production & Marketing Agency
+# https://pixelbloom-a79ej9bq.manus.space
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /admin
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://pixelbloom-a79ej9bq.manus.space/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 1
