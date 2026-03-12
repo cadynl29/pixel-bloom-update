@@ -132,3 +132,6 @@
 
 ## Bug Fixes (Round 3)
 - [x] Fix testimonials admin panel — fixed field name mismatch (image→photo), switched to getAllAdmin query, removed unsupported 'featured' field, full CRUD now working
+
+## Bug Fixes (Round 4)
+- [x] Fix Vite HMR WebSocket error — added hmr: { clientPort: 443, protocol: 'wss' } to vite.config.ts
