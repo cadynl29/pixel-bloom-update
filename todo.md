@@ -129,3 +129,6 @@
 - [x] Fix all broken/missing images across the site — all 22 images confirmed loading (CDN 200 OK)
 - [x] Fix Work page portfolio detail view to show full uncropped images (changed from aspect-video/object-cover to h-auto/object-contain)
 - [x] Fix lazy-loading black boxes — changed LazyImage to eager loading
+
+## Bug Fixes (Round 3)
+- [x] Fix testimonials admin panel — fixed field name mismatch (image→photo), switched to getAllAdmin query, removed unsupported 'featured' field, full CRUD now working
