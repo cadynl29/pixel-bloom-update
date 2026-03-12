@@ -1,6 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import SEO from "@/components/SEO";
+import SEO, { createBreadcrumbSchema, createCreativeWorkSchema, SITE_URL } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, ExternalLink } from "lucide-react";
@@ -44,7 +44,31 @@ export default function PortfolioDetail() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEO title={`${project.title} - Pixel Bloom`} description={project.description || ''} />
+      <SEO
+        title={`${project.title} | ${project.category || 'Creative Production'} - Pixel Bloom Ghana`}
+        description={project.description
+          ? `${project.description.substring(0, 140)} | Creative production by Pixel Bloom, Ghana's leading agency.`
+          : `${project.title} — a ${project.category || 'creative production'} project by Pixel Bloom, Ghana's leading creative agency. ${project.client ? `Client: ${project.client}.` : ''} Explore our portfolio.`
+        }
+        keywords={`${project.title}, ${project.category || 'creative production'} Ghana, ${project.client ? project.client + ' campaign,' : ''} portfolio Ghana, creative agency work Accra, Pixel Bloom portfolio, ${Array.isArray(project.tags) ? project.tags.join(', ') : ''}`}
+        canonical={`/work/${project.id}`}
+        ogImage={project.image || undefined}
+        ogType="article"
+        jsonLd={[
+          createBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'Work', url: '/work' },
+            { name: project.title, url: `/work/${project.id}` },
+          ]),
+          createCreativeWorkSchema({
+            name: project.title,
+            description: project.description || `${project.title} — creative production by Pixel Bloom`,
+            image: project.image || undefined,
+            url: `/work/${project.id}`,
+            genre: project.category || 'Commercial Photography',
+          }),
+        ]}
+      />
       <Navigation variant="dark" />
 
       <main className="pt-32 pb-24">

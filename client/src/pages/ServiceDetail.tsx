@@ -7,6 +7,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import BookingModal from "@/components/BookingModal";
 import { productionServices, ProductionPackage } from "@/lib/productionData";
+import SEO, { createBreadcrumbSchema, createServiceSchema } from "@/components/SEO";
 
 export default function ServiceDetail() {
   const [match, params] = useRoute("/production-hub/:service");
@@ -27,6 +28,26 @@ export default function ServiceDetail() {
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] flex flex-col font-sans">
+      <SEO
+        title={`${service.title} in Ghana | Professional ${service.title} - Pixel Bloom Accra`}
+        description={`${service.description || `Professional ${service.title} services in Accra, Ghana.`} Book Pixel Bloom's ${service.title.toLowerCase()} studio in Accra. State-of-the-art equipment, experienced crew, and competitive pricing.`}
+        keywords={`${service.title} Ghana, ${service.title.toLowerCase()} Accra, professional ${service.title.toLowerCase()} studio, ${service.title.toLowerCase()} company Ghana, book ${service.title.toLowerCase()} Ghana, Pixel Bloom ${service.title.toLowerCase()}`}
+        canonical={`/production-hub/${serviceId}`}
+        ogImage={service.heroImage}
+        jsonLd={[
+          createBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'Production Hub', url: '/production-hub' },
+            { name: service.title, url: `/production-hub/${serviceId}` },
+          ]),
+          createServiceSchema({
+            name: service.title,
+            description: service.description || `Professional ${service.title} services in Accra, Ghana`,
+            url: `/production-hub/${serviceId}`,
+            image: service.heroImage,
+          }),
+        ]}
+      />
       <Navigation />
 
       <main className="flex-grow">

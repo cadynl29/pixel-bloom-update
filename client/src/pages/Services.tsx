@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import SEO, { createBreadcrumbSchema } from "@/components/SEO";
+import SEO, { createBreadcrumbSchema, createServiceSchema } from "@/components/SEO";
 
 const services = [
   {
@@ -107,12 +107,15 @@ export default function ServicesPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
-        title="Our Services - Creative Production & Marketing"
-        description="Explore Pixel Bloom's full range of creative services: brand photography, video production, digital marketing, social media management, web design, and strategic brand development in Accra, Ghana."
-        keywords="creative services Ghana, brand photography Accra, video production Ghana, digital marketing services, web design Ghana, social media management, production company services"
+        title="Creative Services in Ghana | Brand Photography, Video Production, Digital Marketing - Pixel Bloom"
+        description="Pixel Bloom offers Ghana's most comprehensive creative services: brand photography, cinematic video production, digital marketing, social media management, web design, brand strategy, music production, and the BLOOM Framework. Based in Accra, serving West Africa."
+        keywords="creative services Ghana, brand photography Accra, video production Ghana, digital marketing agency Ghana, web design Accra, social media management Ghana, brand strategy Ghana, music production Accra, photography studio Ghana, content creation Ghana, advertising agency Accra, marketing services West Africa"
         canonical="/services"
         jsonLd={[
           createBreadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }]),
+          createServiceSchema({ name: 'Brand Photography', description: 'Professional brand and product photography for businesses in Ghana and West Africa', url: '/services' }),
+          createServiceSchema({ name: 'Video Production', description: 'High-end commercial video production, corporate films, and post-production in Accra, Ghana', url: '/services' }),
+          createServiceSchema({ name: 'Digital Marketing', description: 'Data-driven digital marketing strategies, SEO, social media management, and paid advertising in Ghana', url: '/services' }),
         ]}
       />
       <Navigation variant="dark" />

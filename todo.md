@@ -135,3 +135,20 @@
 
 ## Bug Fixes (Round 4)
 - [x] Fix Vite HMR WebSocket error — added hmr: { clientPort: 443, protocol: 'wss' } to vite.config.ts
+
+## SEO Overhaul (Comprehensive)
+- [x] Research and compile target keywords for Ghana/West Africa creative agency market
+- [x] Rewrite SEO component with full per-page meta tags, OG, Twitter Cards, canonical URLs
+- [x] Add JSON-LD structured data: LocalBusiness, Organization, WebSite, BreadcrumbList
+- [x] Add JSON-LD for Service, FAQPage, Article, Person schemas on relevant pages
+- [x] Optimize all page titles and meta descriptions with primary keywords (Home, About, Work, Services, Models, Blog, Contact, ProductionHub, PortfolioDetail, BlogPost, ServiceDetail)
+- [x] Add keyword-rich alt text to all images (Work grid, Models cards, PortfolioDetail)
+- [x] Implement dynamic sitemap.xml endpoint (46 URLs: static + portfolio + blog + models + services with image metadata)
+- [x] Improve robots.txt with correct canonical domain, sitemap URL, and crawl directives
+- [x] Add preconnect/prefetch hints for performance (Core Web Vitals) in index.html
+- [x] Add geo meta tags for Ghana/West Africa targeting (geo.region, geo.placename, geo.position, ICBM)
+- [x] Add hreflang for en-GH targeting
+- [x] Add FAQ schema on homepage (6 Q&As for rich snippets)
+- [x] Add Article schema on BlogPost pages
+- [x] Add CreativeWork schema on PortfolioDetail pages
+- [x] Add Service schemas on Services and ServiceDetail pages

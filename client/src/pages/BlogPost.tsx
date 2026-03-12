@@ -1,6 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import SEO from "@/components/SEO";
+import SEO, { createBreadcrumbSchema, createArticleSchema } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
@@ -50,7 +50,37 @@ export default function BlogPost() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEO title={`${post.title} - Pixel Bloom Blog`} description={post.excerpt || ''} />
+      <SEO
+        title={`${post.title} | Pixel Bloom Blog - Creative Agency Ghana`}
+        description={post.excerpt
+          ? `${post.excerpt.substring(0, 155)}`
+          : `Read ${post.title} on the Pixel Bloom blog. Insights on creative production, brand strategy, digital marketing, and photography from Ghana's leading agency.`
+        }
+        keywords={`${post.title}, ${post.category || 'creative agency blog'}, digital marketing Ghana, brand strategy Africa, photography tips, video production Ghana, Pixel Bloom blog, ${Array.isArray(post.tags) ? post.tags.join(', ') : ''}`}
+        canonical={`/blog/${post.slug || post.id}`}
+        ogImage={post.image || undefined}
+        ogType="article"
+        author={post.author || 'Pixel Bloom'}
+        publishedTime={post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined}
+        modifiedTime={post.updatedAt ? new Date(post.updatedAt).toISOString() : undefined}
+        jsonLd={[
+          createBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'Blog', url: '/blog' },
+            { name: post.title, url: `/blog/${post.slug || post.id}` },
+          ]),
+          createArticleSchema({
+            title: post.title,
+            description: post.excerpt || post.title,
+            image: post.image || undefined,
+            url: `/blog/${post.slug || post.id}`,
+            publishedDate: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
+            modifiedDate: post.updatedAt ? new Date(post.updatedAt).toISOString() : undefined,
+            author: post.author || 'Pixel Bloom',
+            tags: Array.isArray(post.tags) ? post.tags : [],
+          }),
+        ]}
+      />
       <Navigation variant="dark" />
 
       <main className="pt-32 pb-24">

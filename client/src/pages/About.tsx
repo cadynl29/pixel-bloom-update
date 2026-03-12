@@ -78,12 +78,12 @@ export default function About() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
-        title="About Us - Our Story, Mission & Team"
-        description="Learn about Pixel Bloom, a Ghanaian creative production and marketing agency. Meet our team, discover our mission, values, and the BLOOM Framework that drives our creative excellence."
-        keywords="about Pixel Bloom, creative agency team Ghana, BLOOM Framework, Ghanaian creative agency, brand storytelling Africa, marketing team Accra"
+        title="About Pixel Bloom | Ghana's #1 Creative Agency - Our Story, Team & Mission"
+        description="Pixel Bloom is Ghana's leading creative production and marketing agency, founded in Accra. Meet our award-winning team, discover our BLOOM Framework, and learn how we help brands Be Different across West Africa and beyond."
+        keywords="about Pixel Bloom, creative agency Ghana story, Pixel Bloom team, BLOOM Framework, Ghanaian creative agency, brand storytelling Africa, marketing team Accra, creative production company Ghana, who is Pixel Bloom"
         canonical="/about"
         jsonLd={[
-          createWebPageSchema({ name: 'About Us', description: 'Learn about Pixel Bloom creative agency in Accra, Ghana', url: '/about' }),
+          createWebPageSchema({ name: 'About Pixel Bloom', description: 'Ghana\'s leading creative production and marketing agency based in Accra', url: '/about' }),
           createBreadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'About', url: '/about' }]),
         ]}
       />

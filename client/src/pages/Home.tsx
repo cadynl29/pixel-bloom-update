@@ -17,14 +17,22 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-white">
       <SEO
-        title="Pixel Bloom | Creative Production & Marketing Agency in Accra, Ghana"
-        description="Pixel Bloom is a leading creative production and marketing agency in Accra, Ghana. We specialize in brand photography, video production, digital marketing, web design, and strategic brand development."
-        keywords="creative agency Ghana, production company Accra, brand photography, video production, digital marketing, web design, marketing agency Ghana, Pixel Bloom"
+        title="Pixel Bloom | #1 Creative Production & Marketing Agency in Ghana | Be Different"
+        description="Pixel Bloom is Ghana's #1 creative production and marketing agency in Accra. Award-winning brand photography, cinematic video production, digital marketing, web design, and the BLOOM Framework. Be Different."
+        keywords="creative agency Ghana, best marketing agency Ghana, production company Accra, brand photography Ghana, video production Accra, digital marketing agency Ghana, web design Ghana, branding agency Accra, Pixel Bloom, creative production Africa, photography studio Ghana, social media marketing Ghana, commercial photography Accra, advertising agency Ghana"
         canonical="/"
         jsonLd={[
           createOrganizationSchema(),
           createLocalBusinessSchema(),
           createWebSiteSchema(),
+          createFAQSchema([
+            { question: 'What services does Pixel Bloom offer?', answer: 'Pixel Bloom offers brand photography, video production, digital marketing, social media management, web design, brand strategy, music production, and the proprietary BLOOM Framework for brand storytelling.' },
+            { question: 'Where is Pixel Bloom located?', answer: 'Pixel Bloom is based in Accra, Ghana, and serves clients across West Africa and internationally.' },
+            { question: 'How do I book a session with Pixel Bloom?', answer: 'You can book a session through our Production Hub page or contact us directly via our Contact page. We offer photography, video, and music studio bookings.' },
+            { question: 'What is the BLOOM Framework?', answer: 'The BLOOM Framework is Pixel Bloom\'s proprietary brand storytelling methodology: Break the Pattern, Locate the Pain, Offer Reframing, Optimize Identity, Move to Action.' },
+            { question: 'Does Pixel Bloom work with international clients?', answer: 'Yes, Pixel Bloom works with clients in Ghana, across West Africa, and internationally. We offer remote consultation and can travel for productions.' },
+            { question: 'What industries does Pixel Bloom serve?', answer: 'Pixel Bloom serves clients in FMCG, fashion, hospitality, technology, healthcare, finance, entertainment, and more across Ghana and Africa.' },
+          ]),
         ]}
       />
       <Navigation />

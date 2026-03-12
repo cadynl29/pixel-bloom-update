@@ -1,14 +1,31 @@
-# Pixel Bloom - Creative Production & Marketing Agency
-# https://pixelbloom-a79ej9bq.manus.space
+# Pixel Bloom - Creative Production & Marketing Agency in Ghana
+# https://www.pixelbloomltd.com
 
 User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /admin
 Disallow: /api/
+Disallow: /api/trpc/
+
+# Google
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Crawl-delay: 0
+
+# Google Images
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /admin/
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Crawl-delay: 1
 
 # Sitemap
-Sitemap: https://pixelbloom-a79ej9bq.manus.space/sitemap.xml
-
-# Crawl-delay
-Crawl-delay: 1
+Sitemap: https://www.pixelbloomltd.com/sitemap.xml

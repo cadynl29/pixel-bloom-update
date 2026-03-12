@@ -112,7 +112,7 @@ export default function Models() {
                         {/* Image */}
                         <img
                           src={model.profileImage || "/placeholder.jpg"}
-                          alt={model.name}
+                          alt={`${model.name} - Professional Model at Pixel Bloom Ghana`}
                           className={`w-full h-full object-cover object-top transition-all duration-700 ${
                             hoveredId === model.id ? "scale-110" : "scale-100"
                           }`}
