@@ -152,3 +152,11 @@
 - [x] Add Article schema on BlogPost pages
 - [x] Add CreativeWork schema on PortfolioDetail pages
 - [x] Add Service schemas on Services and ServiceDetail pages
+
+## Railway Deployment Prep
+- [x] Swap storage.ts from Manus internal S3 to Cloudflare R2 (AWS S3-compatible SDK)
+- [x] Add R2 environment variables to the project
+- [x] Add railway.toml deployment config
+- [x] Add .env.example for Railway setup reference
+- [x] Add /api/health endpoint for Railway health checks
+- [ ] Push all changes to GitHub

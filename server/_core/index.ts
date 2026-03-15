@@ -37,6 +37,11 @@ async function startServer() {
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
 
+  // Health check for Railway/deployment platforms
+  app.get("/api/health", (_req, res) => {
+    res.json({ status: "ok", timestamp: new Date().toISOString() });
+  });
+
   // SEO: Dynamic sitemap.xml
   app.get("/sitemap.xml", generateSitemap);
   // tRPC API
