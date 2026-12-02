@@ -69,8 +69,8 @@ export const modelsRouter = router({
       await requireAdmin(ctx);
       const db = await getDb();
       if (!db) throw new Error('Database not available');
-      const result = await db.insert(models).values(input);
-      return { success: true, id: result[0].insertId };
+      const result = await db.insert(models).values(input).returning({ id: models.id });
+      return { success: true, id: result[0]?.id };
     }),
 
   update: publicProcedure

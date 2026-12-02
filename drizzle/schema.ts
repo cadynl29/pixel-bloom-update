@@ -1,17 +1,17 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, boolean, float, serial } from "drizzle-orm/mysql-core";
+import { boolean, doublePrecision, integer, pgEnum, pgTable, serial, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
 /**
  * Core user table backing Manus OAuth auth flow.
  */
-export const users = mysqlTable("users", {
-  id: int("id").autoincrement().primaryKey(),
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
   email: varchar("email", { length: 320 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
-  role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
+  role: varchar("role", { length: 16 }).$type<"user" | "admin">().default("user").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
 });
 
@@ -21,19 +21,19 @@ export type InsertUser = typeof users.$inferInsert;
 // ============================================================================
 // BOOKINGS
 // ============================================================================
-export const bookings = mysqlTable("bookings", {
-  id: int("id").autoincrement().primaryKey(),
-  userId: int("user_id"),
+export const bookings = pgTable("bookings", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id"),
   packageId: varchar("package_id", { length: 128 }).notNull(),
   packageName: varchar("package_name", { length: 256 }).notNull(),
   serviceType: varchar("service_type", { length: 64 }).notNull(),
   appointmentDate: varchar("appointment_date", { length: 32 }).notNull(),
   appointmentTime: varchar("appointment_time", { length: 16 }).notNull(),
   duration: varchar("duration", { length: 64 }).notNull(),
-  priceGHS: float("price_ghs").notNull(),
-  priceUSD: float("price_usd").notNull(),
+  priceGHS: doublePrecision("price_ghs").notNull(),
+  priceUSD: doublePrecision("price_usd").notNull(),
   currency: varchar("currency", { length: 8 }).notNull(),
-  amountPaid: float("amount_paid").notNull(),
+  amountPaid: doublePrecision("amount_paid").notNull(),
   paymentStatus: varchar("payment_status", { length: 32 }).default("pending"),
   paymentReference: varchar("payment_reference", { length: 256 }),
   paymentMethod: varchar("payment_method", { length: 64 }),
@@ -52,11 +52,11 @@ export const bookings = mysqlTable("bookings", {
 // ============================================================================
 // EXCHANGE RATES
 // ============================================================================
-export const exchangeRates = mysqlTable("exchange_rates", {
-  id: int("id").autoincrement().primaryKey(),
+export const exchangeRates = pgTable("exchange_rates", {
+  id: serial("id").primaryKey(),
   fromCurrency: varchar("from_currency", { length: 8 }).notNull(),
   toCurrency: varchar("to_currency", { length: 8 }).notNull(),
-  rate: float("rate").notNull(),
+  rate: doublePrecision("rate").notNull(),
   source: varchar("source", { length: 128 }).notNull(),
   fetchedAt: varchar("fetched_at", { length: 64 }).notNull(),
   isActive: boolean("is_active").default(true),
@@ -67,20 +67,20 @@ export const exchangeRates = mysqlTable("exchange_rates", {
 // ============================================================================
 // AUDIO TRACKS
 // ============================================================================
-export const audioTracks = mysqlTable("audio_tracks", {
-  id: int("id").autoincrement().primaryKey(),
+export const audioTracks = pgTable("audio_tracks", {
+  id: serial("id").primaryKey(),
   title: varchar("title", { length: 256 }).notNull(),
   artist: varchar("artist", { length: 256 }).notNull(),
   album: varchar("album", { length: 256 }),
-  duration: int("duration"),
+  duration: integer("duration"),
   audioUrl: text("audio_url").notNull(),
   coverImage: text("cover_image"),
   genre: varchar("genre", { length: 64 }),
-  releaseYear: int("release_year"),
+  releaseYear: integer("release_year"),
   description: text("description"),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   isActive: boolean("is_active").default(true),
-  playCount: int("play_count").default(0),
+  playCount: integer("play_count").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -88,14 +88,14 @@ export const audioTracks = mysqlTable("audio_tracks", {
 // ============================================================================
 // AVAILABILITY SLOTS
 // ============================================================================
-export const availabilitySlots = mysqlTable("availability_slots", {
-  id: int("id").autoincrement().primaryKey(),
+export const availabilitySlots = pgTable("availability_slots", {
+  id: serial("id").primaryKey(),
   date: varchar("date", { length: 32 }).notNull(),
   timeSlot: varchar("time_slot", { length: 16 }).notNull(),
   serviceType: varchar("service_type", { length: 64 }).notNull(),
   available: boolean("available").default(true),
-  maxBookings: int("max_bookings").default(1),
-  currentBookings: int("current_bookings").default(0),
+  maxBookings: integer("max_bookings").default(1),
+  currentBookings: integer("current_bookings").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -103,8 +103,8 @@ export const availabilitySlots = mysqlTable("availability_slots", {
 // ============================================================================
 // PORTFOLIO
 // ============================================================================
-export const portfolio = mysqlTable("portfolio", {
-  id: int("id").autoincrement().primaryKey(),
+export const portfolio = pgTable("portfolio", {
+  id: serial("id").primaryKey(),
   title: varchar("title", { length: 256 }).notNull(),
   category: varchar("category", { length: 128 }).notNull(),
   description: text("description"),
@@ -114,7 +114,7 @@ export const portfolio = mysqlTable("portfolio", {
   tags: text("tags"),
   featured: boolean("featured").default(false),
   showOnHomepage: boolean("show_on_homepage").default(false),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -122,15 +122,15 @@ export const portfolio = mysqlTable("portfolio", {
 // ============================================================================
 // TEAM
 // ============================================================================
-export const team = mysqlTable("team", {
-  id: int("id").autoincrement().primaryKey(),
+export const team = pgTable("team", {
+  id: serial("id").primaryKey(),
   name: varchar("name", { length: 256 }).notNull(),
   role: varchar("role", { length: 128 }).notNull(),
   bio: text("bio"),
   photo: text("photo"),
   linkedin: text("linkedin"),
   twitter: text("twitter"),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   active: boolean("active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
@@ -139,8 +139,8 @@ export const team = mysqlTable("team", {
 // ============================================================================
 // BLOG
 // ============================================================================
-export const blog = mysqlTable("blog", {
-  id: int("id").autoincrement().primaryKey(),
+export const blog = pgTable("blog", {
+  id: serial("id").primaryKey(),
   title: varchar("title", { length: 512 }).notNull(),
   slug: varchar("slug", { length: 256 }).notNull().unique(),
   excerpt: text("excerpt"),
@@ -158,8 +158,8 @@ export const blog = mysqlTable("blog", {
 // ============================================================================
 // CASE STUDIES
 // ============================================================================
-export const caseStudies = mysqlTable("case_studies", {
-  id: int("id").autoincrement().primaryKey(),
+export const caseStudies = pgTable("case_studies", {
+  id: serial("id").primaryKey(),
   title: varchar("title", { length: 512 }).notNull(),
   slug: varchar("slug", { length: 256 }).notNull().unique(),
   client: varchar("client", { length: 256 }).notNull(),
@@ -174,7 +174,7 @@ export const caseStudies = mysqlTable("case_studies", {
   testimonialRole: varchar("testimonial_role", { length: 256 }),
   services: text("services"),
   featured: boolean("featured").default(false),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -182,8 +182,8 @@ export const caseStudies = mysqlTable("case_studies", {
 // ============================================================================
 // SERVICES
 // ============================================================================
-export const services = mysqlTable("services", {
-  id: int("id").autoincrement().primaryKey(),
+export const services = pgTable("services", {
+  id: serial("id").primaryKey(),
   title: varchar("title", { length: 256 }).notNull(),
   slug: varchar("slug", { length: 256 }).notNull().unique(),
   description: text("description"),
@@ -191,7 +191,7 @@ export const services = mysqlTable("services", {
   features: text("features"),
   image: text("image"),
   active: boolean("active").default(true),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -199,17 +199,17 @@ export const services = mysqlTable("services", {
 // ============================================================================
 // TESTIMONIALS
 // ============================================================================
-export const testimonials = mysqlTable("testimonials", {
-  id: int("id").autoincrement().primaryKey(),
+export const testimonials = pgTable("testimonials", {
+  id: serial("id").primaryKey(),
   name: varchar("name", { length: 256 }).notNull(),
   role: varchar("role", { length: 128 }),
   company: varchar("company", { length: 256 }),
   content: text("content").notNull(),
-  rating: int("rating").default(5),
+  rating: integer("rating").default(5),
   photo: text("photo"),
   project: varchar("project", { length: 256 }),
   active: boolean("active").default(true),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -217,8 +217,8 @@ export const testimonials = mysqlTable("testimonials", {
 // ============================================================================
 // SETTINGS
 // ============================================================================
-export const settings = mysqlTable("settings", {
-  id: int("id").autoincrement().primaryKey(),
+export const settings = pgTable("settings", {
+  id: serial("id").primaryKey(),
   key: varchar("setting_key", { length: 128 }).notNull().unique(),
   value: text("setting_value"),
   type: varchar("setting_type", { length: 32 }).default("string"),
@@ -229,8 +229,8 @@ export const settings = mysqlTable("settings", {
 // ============================================================================
 // ADMIN USERS (separate from Manus OAuth users)
 // ============================================================================
-export const adminUsers = mysqlTable("admin_users", {
-  id: int("id").autoincrement().primaryKey(),
+export const adminUsers = pgTable("admin_users", {
+  id: serial("id").primaryKey(),
   username: varchar("username", { length: 128 }).notNull().unique(),
   password: varchar("password", { length: 512 }).notNull(),
   email: varchar("email", { length: 320 }),
@@ -243,8 +243,8 @@ export const adminUsers = mysqlTable("admin_users", {
 // ============================================================================
 // CONTACT SUBMISSIONS
 // ============================================================================
-export const contactSubmissions = mysqlTable("contact_submissions", {
-  id: int("id").autoincrement().primaryKey(),
+export const contactSubmissions = pgTable("contact_submissions", {
+  id: serial("id").primaryKey(),
   name: varchar("name", { length: 256 }).notNull(),
   email: varchar("email", { length: 320 }).notNull(),
   company: varchar("company", { length: 256 }),
@@ -259,8 +259,8 @@ export const contactSubmissions = mysqlTable("contact_submissions", {
 // ============================================================================
 // NEWSLETTER SUBSCRIBERS
 // ============================================================================
-export const newsletterSubscribers = mysqlTable("newsletter_subscribers", {
-  id: int("id").autoincrement().primaryKey(),
+export const newsletterSubscribers = pgTable("newsletter_subscribers", {
+  id: serial("id").primaryKey(),
   email: varchar("email", { length: 320 }).notNull().unique(),
   status: varchar("status", { length: 32 }).default("active"),
   subscribedAt: timestamp("subscribed_at").defaultNow(),
@@ -270,17 +270,17 @@ export const newsletterSubscribers = mysqlTable("newsletter_subscribers", {
 // ============================================================================
 // PRODUCTION SERVICES
 // ============================================================================
-export const productionServices = mysqlTable("production_services", {
-  id: int("id").autoincrement().primaryKey(),
+export const productionServices = pgTable("production_services", {
+  id: serial("id").primaryKey(),
   name: varchar("name", { length: 256 }).notNull(),
-  priceGHS: float("price_ghs").notNull(),
-  priceUSD: float("price_usd").notNull(),
+  priceGHS: doublePrecision("price_ghs").notNull(),
+  priceUSD: doublePrecision("price_usd").notNull(),
   duration: varchar("duration", { length: 64 }),
   description: text("description"),
   associatedService: varchar("associated_service", { length: 128 }),
   features: text("features"),
   active: boolean("active").default(true),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -290,8 +290,8 @@ export const productionServices = mysqlTable("production_services", {
 // ============================================================================
 
 // Hero Sections
-export const heroSections = mysqlTable("hero_sections", {
-  id: int("id").autoincrement().primaryKey(),
+export const heroSections = pgTable("hero_sections", {
+  id: serial("id").primaryKey(),
   pageSlug: varchar("page_slug", { length: 128 }).notNull().unique(),
   heading: varchar("heading", { length: 512 }).notNull(),
   subheading: varchar("subheading", { length: 512 }),
@@ -307,8 +307,8 @@ export const heroSections = mysqlTable("hero_sections", {
 });
 
 // Content Blocks
-export const contentBlocks = mysqlTable("content_blocks", {
-  id: int("id").autoincrement().primaryKey(),
+export const contentBlocks = pgTable("content_blocks", {
+  id: serial("id").primaryKey(),
   pageSlug: varchar("page_slug", { length: 128 }).notNull(),
   blockType: varchar("block_type", { length: 64 }).notNull(),
   heading: varchar("heading", { length: 512 }),
@@ -317,69 +317,69 @@ export const contentBlocks = mysqlTable("content_blocks", {
   mediaUrls: text("media_urls"),
   ctaText: varchar("cta_text", { length: 128 }),
   ctaLink: varchar("cta_link", { length: 256 }),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   active: boolean("active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // FAQ Items
-export const faqItems = mysqlTable("faq_items", {
-  id: int("id").autoincrement().primaryKey(),
+export const faqItems = pgTable("faq_items", {
+  id: serial("id").primaryKey(),
   question: text("question").notNull(),
   answer: text("answer").notNull(),
   category: varchar("category", { length: 128 }),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   active: boolean("active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Pricing Plans
-export const pricingPlans = mysqlTable("pricing_plans", {
-  id: int("id").autoincrement().primaryKey(),
+export const pricingPlans = pgTable("pricing_plans", {
+  id: serial("id").primaryKey(),
   name: varchar("name", { length: 256 }).notNull(),
   description: text("description"),
-  priceGHS: float("price_ghs").notNull(),
-  priceUSD: float("price_usd").notNull(),
+  priceGHS: doublePrecision("price_ghs").notNull(),
+  priceUSD: doublePrecision("price_usd").notNull(),
   billingPeriod: varchar("billing_period", { length: 32 }),
   features: text("features"),
   highlighted: boolean("highlighted").default(false),
   ctaText: varchar("cta_text", { length: 128 }),
   ctaLink: varchar("cta_link", { length: 256 }),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   active: boolean("active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Social Links
-export const socialLinks = mysqlTable("social_links", {
-  id: int("id").autoincrement().primaryKey(),
+export const socialLinks = pgTable("social_links", {
+  id: serial("id").primaryKey(),
   platform: varchar("platform", { length: 64 }).notNull(),
   url: text("url").notNull(),
   iconName: varchar("icon_name", { length: 64 }),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Menu Items
-export const menuItems = mysqlTable("menu_items", {
-  id: int("id").autoincrement().primaryKey(),
+export const menuItems = pgTable("menu_items", {
+  id: serial("id").primaryKey(),
   label: varchar("label", { length: 128 }).notNull(),
   url: varchar("url", { length: 256 }).notNull(),
-  parentId: int("parent_id"),
-  sortOrder: int("sort_order").default(0),
+  parentId: integer("parent_id"),
+  sortOrder: integer("sort_order").default(0),
   active: boolean("active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Page Sections
-export const pageSections = mysqlTable("page_sections", {
-  id: int("id").autoincrement().primaryKey(),
+export const pageSections = pgTable("page_sections", {
+  id: serial("id").primaryKey(),
   pageSlug: varchar("page_slug", { length: 128 }).notNull(),
   sectionKey: varchar("section_key", { length: 128 }).notNull(),
   sectionType: varchar("section_type", { length: 64 }).notNull(),
@@ -390,14 +390,14 @@ export const pageSections = mysqlTable("page_sections", {
   backgroundType: varchar("background_type", { length: 32 }).default("none"),
   backgroundValue: text("background_value"),
   isActive: boolean("is_active").default(true),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Site Settings
-export const siteSettings = mysqlTable("site_settings", {
-  id: int("id").autoincrement().primaryKey(),
+export const siteSettings = pgTable("site_settings", {
+  id: serial("id").primaryKey(),
   settingKey: varchar("setting_key", { length: 128 }).notNull().unique(),
   settingValue: text("setting_value"),
   settingType: varchar("setting_type", { length: 32 }).default("text"),
@@ -409,65 +409,65 @@ export const siteSettings = mysqlTable("site_settings", {
 });
 
 // FAQs (CMS)
-export const faqs = mysqlTable("faqs", {
-  id: int("id").autoincrement().primaryKey(),
+export const faqs = pgTable("faqs", {
+  id: serial("id").primaryKey(),
   question: text("question").notNull(),
   answer: text("answer").notNull(),
   category: varchar("category", { length: 128 }),
   pageSlug: varchar("page_slug", { length: 128 }),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Stats
-export const stats = mysqlTable("stats", {
-  id: int("id").autoincrement().primaryKey(),
+export const stats = pgTable("stats", {
+  id: serial("id").primaryKey(),
   label: varchar("label", { length: 256 }).notNull(),
   value: varchar("value", { length: 64 }).notNull(),
   suffix: varchar("suffix", { length: 16 }),
   iconName: varchar("icon_name", { length: 64 }),
   pageSlug: varchar("page_slug", { length: 128 }),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Process Steps
-export const processSteps = mysqlTable("process_steps", {
-  id: int("id").autoincrement().primaryKey(),
+export const processSteps = pgTable("process_steps", {
+  id: serial("id").primaryKey(),
   pageSlug: varchar("page_slug", { length: 128 }).notNull(),
   title: varchar("title", { length: 256 }).notNull(),
   description: text("description"),
   iconName: varchar("icon_name", { length: 64 }),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Navigation Items
-export const navigationItems = mysqlTable("navigation_items", {
-  id: int("id").autoincrement().primaryKey(),
+export const navigationItems = pgTable("navigation_items", {
+  id: serial("id").primaryKey(),
   label: varchar("label", { length: 128 }).notNull(),
   href: varchar("href", { length: 256 }).notNull(),
-  parentId: int("parent_id"),
+  parentId: integer("parent_id"),
   iconName: varchar("icon_name", { length: 64 }),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Footer Sections
-export const footerSections = mysqlTable("footer_sections", {
-  id: int("id").autoincrement().primaryKey(),
+export const footerSections = pgTable("footer_sections", {
+  id: serial("id").primaryKey(),
   sectionKey: varchar("section_key", { length: 128 }).notNull().unique(),
   title: varchar("title", { length: 256 }),
   content: text("content"),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
@@ -476,10 +476,10 @@ export const footerSections = mysqlTable("footer_sections", {
 // ============================================================================
 // MODELS
 // ============================================================================
-export const models = mysqlTable("models", {
-  id: int("id").autoincrement().primaryKey(),
+export const models = pgTable("models", {
+  id: serial("id").primaryKey(),
   name: varchar("name", { length: 256 }).notNull(),
-  gender: mysqlEnum("gender", ["female", "male"]).notNull(),
+  gender: varchar("gender", { length: 32 }).$type<"female" | "male">().notNull(),
   height: varchar("height", { length: 32 }),
   weight: varchar("weight", { length: 32 }),
   eyeColor: varchar("eye_color", { length: 64 }),
@@ -492,16 +492,16 @@ export const models = mysqlTable("models", {
   instagram: text("instagram"),
   active: boolean("active").default(true),
   featured: boolean("featured").default(false),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-export const modelGallery = mysqlTable("model_gallery", {
-  id: int("id").autoincrement().primaryKey(),
-  modelId: int("model_id").notNull(),
+export const modelGallery = pgTable("model_gallery", {
+  id: serial("id").primaryKey(),
+  modelId: integer("model_id").notNull(),
   imageUrl: text("image_url").notNull(),
   caption: varchar("caption", { length: 256 }),
-  sortOrder: int("sort_order").default(0),
+  sortOrder: integer("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
 });

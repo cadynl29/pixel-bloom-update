@@ -1,73 +1,54 @@
 /**
- * Storage helpers using Cloudflare R2 (AWS S3-compatible API)
- * Credentials are injected via environment variables.
+ * Storage helpers backed by the local filesystem.
+ *
+ * On Render the app mounts a persistent disk at /var/data, so uploads
+ * survive deploys and restarts. Set MEDIA_DIR to change the location.
  */
-import {
-  S3Client,
-  PutObjectCommand,
-  GetObjectCommand,
-} from "@aws-sdk/client-s3";
-import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import fs from "fs/promises";
+import path from "path";
 
-const BUCKET_NAME = process.env.R2_BUCKET_NAME ?? "pixel-bloom-media";
-const PUBLIC_URL = (process.env.R2_PUBLIC_URL ?? "").replace(/\/+$/, "");
+const MEDIA_DIR = process.env.MEDIA_DIR || "/var/data/uploads";
+const PUBLIC_PREFIX = "/uploads";
 
-function getS3Client(): S3Client {
-  const endpoint = process.env.R2_ENDPOINT;
-  const accessKeyId = process.env.R2_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY;
-
-  if (!endpoint || !accessKeyId || !secretAccessKey) {
-    throw new Error(
-      "R2 credentials missing: set R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY"
-    );
-  }
-
-  return new S3Client({
-    region: "auto",
-    endpoint,
-    credentials: { accessKeyId, secretAccessKey },
-  });
+/** Strip anything that could escape the media directory. */
+function safeKey(relKey: string): string {
+  return relKey
+    .replace(/\\/g, "/")
+    .split("/")
+    .filter(segment => segment && segment !== "." && segment !== "..")
+    .join("/");
 }
 
 export async function storagePut(
   relKey: string,
   data: Buffer | Uint8Array | string,
-  contentType?: string
+  _contentType?: string
 ): Promise<{ key: string; url: string }> {
-  const client = getS3Client();
-
-  await client.send(
-    new PutObjectCommand({
-      Bucket: BUCKET_NAME,
-      Key: relKey,
-      Body: data,
-      ContentType: contentType ?? "application/octet-stream",
-    })
-  );
-
-  const url = PUBLIC_URL
-    ? `${PUBLIC_URL}/${relKey}`
-    : `https://${BUCKET_NAME}.r2.dev/${relKey}`;
-
-  return { key: relKey, url };
+  const key = safeKey(relKey);
+  const target = path.join(MEDIA_DIR, key);
+  await fs.mkdir(path.dirname(target), { recursive: true });
+  await fs.writeFile(target, data);
+  return { key, url: `${PUBLIC_PREFIX}/${key}` };
 }
 
 export async function storageGet(
   relKey: string,
-  expiresIn = 3600
+  _expiresIn = 3600
 ): Promise<{ key: string; url: string }> {
-  if (PUBLIC_URL) {
-    return { key: relKey, url: `${PUBLIC_URL}/${relKey}` };
-  }
+  const key = safeKey(relKey);
+  return { key, url: `${PUBLIC_PREFIX}/${key}` };
+}
 
-  const client = getS3Client();
-  const url = await getSignedUrl(
-    client,
-    new GetObjectCommand({ Bucket: BUCKET_NAME, Key: relKey }),
-    { expiresIn }
-  );
-  return { key: relKey, url };
+export async function storageDelete(relKey: string): Promise<void> {
+  try {
+    await fs.unlink(path.join(MEDIA_DIR, safeKey(relKey)));
+  } catch {
+    /* already gone */
+  }
+}
+
+export function getMediaDir(): string {
+  return MEDIA_DIR;
 }
 
 export function randomSuffix(length = 8): string {

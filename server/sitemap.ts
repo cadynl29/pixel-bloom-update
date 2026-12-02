@@ -87,7 +87,7 @@ export async function generateSitemap(_req: Request, res: Response) {
       const portfolioRows = await db.execute(
         sql`SELECT id, title, description, image, updated_at FROM portfolio ORDER BY sort_order ASC, created_at DESC`
       );
-      const portfolioItems = (portfolioRows as any[])[0] as any[];
+      const portfolioItems = portfolioRows.rows as any[];
       for (const item of portfolioItems) {
         const images: SitemapURL["images"] = [];
         if (item.image) {
@@ -114,7 +114,7 @@ export async function generateSitemap(_req: Request, res: Response) {
       const blogRows = await db.execute(
         sql`SELECT id, slug, title, excerpt, image, published_at, updated_at FROM blog WHERE published = 1 ORDER BY published_at DESC`
       );
-      const blogPosts = (blogRows as any[])[0] as any[];
+      const blogPosts = blogRows.rows as any[];
       for (const post of blogPosts) {
         const images: SitemapURL["images"] = [];
         if (post.image) {
@@ -146,7 +146,7 @@ export async function generateSitemap(_req: Request, res: Response) {
       const modelRows = await db.execute(
         sql`SELECT id, name, bio, profile_image, updated_at FROM models WHERE active = 1 ORDER BY sort_order ASC`
       );
-      const models = (modelRows as any[])[0] as any[];
+      const models = modelRows.rows as any[];
       for (const model of models) {
         const images: SitemapURL["images"] = [];
         if (model.profile_image) {
@@ -173,7 +173,7 @@ export async function generateSitemap(_req: Request, res: Response) {
       const serviceRows = await db.execute(
         sql`SELECT id, slug, title, updated_at FROM services WHERE active = 1`
       );
-      const services = (serviceRows as any[])[0] as any[];
+      const services = serviceRows.rows as any[];
       for (const service of services) {
         const slug = service.slug || service.id;
         const serviceTitle = service.title || service.name;
