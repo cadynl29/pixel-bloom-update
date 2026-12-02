@@ -36,7 +36,7 @@ const navGroups = [
   {
     label: "Production Hub",
     items: [
-      { name: "Services & Pricing", href: "/admin/production-services", icon: Video },
+      { name: "Booking Packages", href: "/admin/production-services", icon: Video },
       { name: "Bookings", href: "/admin/bookings", icon: BookOpen },
     ],
   },
