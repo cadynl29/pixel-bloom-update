@@ -64,13 +64,18 @@ const BOOKING_PACKAGES: BookingSeed[] = [
  * Content edited in the admin panel afterwards is never overwritten.
  */
 export async function seedBookingPackages(db: any): Promise<void> {
-  await db.execute(sql.raw(
-    `DELETE FROM production_services WHERE slug IS NULL`
-  ));
-  await db.execute(sql.raw(`UPDATE services SET is_active = false WHERE slug = 'music-audio'`));
-  await db.execute(sql.raw(
-    `UPDATE navigation_items SET is_active = false WHERE href IN ('/audio-tracks','/music')`
-  ));
+  const cleanup = [
+    `DELETE FROM production_services WHERE slug IS NULL`,
+    `UPDATE services SET active = false WHERE slug = 'music-audio'`,
+    `UPDATE navigation_items SET is_active = false WHERE href IN ('/audio-tracks','/music')`,
+  ];
+  for (const statement of cleanup) {
+    try {
+      await db.execute(sql.raw(statement));
+    } catch (error) {
+      console.error("[Seed] cleanup skipped:", statement, (error as Error).message);
+    }
+  }
 
   const existing = await db.execute(sql.raw(`SELECT COUNT(*)::int AS n FROM production_services`));
   if ((existing.rows?.[0]?.n ?? 0) > 0) return;
