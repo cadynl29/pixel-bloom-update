@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pixel Bloom">
   <title>Pixel Bloom</title>
   <rect width="512" height="512" rx="112" fill="#834F75"/>
-  <path fill="#FFFFFF" transform="translate(256 256) scale(0.46) translate(-281.5 -376)"
+  <path fill="#FFFFFF" transform="translate(256 256) scale(0.50) translate(-281.5 -376)"
         d="M0 224 L190 0 L563 0 L563 382 L376 568 L190 568 L190 752 L0 752 Z"/>
 </svg>
