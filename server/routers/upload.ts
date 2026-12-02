@@ -79,7 +79,7 @@ export const uploadRouter = router({
 
       // Generate safe filename with random ID (prevents enumeration)
       const safeExt = ext.replace(/[^a-z0-9]/g, '');
-      const key = `uploads/${nanoid(16)}.${safeExt}`;
+      const key = `${nanoid(16)}.${safeExt}`;
       const { url } = await storagePut(key, buffer, input.contentType);
       return { url, key };
     }),
