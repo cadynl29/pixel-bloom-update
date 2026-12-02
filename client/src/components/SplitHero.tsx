@@ -42,7 +42,7 @@ export default function SplitHero({ heading, subheading, description, ctaText, c
   return (
     <section className="relative w-full min-h-screen pt-20 md:pt-24 lg:pt-0 lg:h-screen flex flex-col lg:flex-row overflow-visible lg:overflow-hidden bg-black pb-20 md:pb-0">
       {/* Shared Film Grain Overlay */}
-      <div className="absolute inset-0 z-30 pointer-events-none opacity-20 mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+      <div className="absolute inset-0 z-30 pointer-events-none opacity-20 mix-blend-overlay bg-[url('/noise.svg')]" />
 
       {/* Section A: Strategy (Left) */}
       <div 
