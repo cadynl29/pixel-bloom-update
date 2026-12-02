@@ -23,7 +23,6 @@ import AdminBlog from "./pages/admin/Blog";
 import AdminTeam from "./pages/admin/Team";
 import AdminTestimonials from "./pages/admin/Testimonials";
 import AdminServices from "./pages/admin/Services";
-import AdminAudio from "./pages/admin/Audio";
 import AdminBookings from "./pages/admin/Bookings";
 import AdminContacts from "./pages/admin/Contacts";
 import AdminNewsletter from "./pages/admin/Newsletter";
@@ -78,7 +77,6 @@ function Router() {
       <Route path="/admin/team" component={AdminTeam} />
       <Route path="/admin/testimonials" component={AdminTestimonials} />
       <Route path="/admin/services" component={AdminServices} />
-      <Route path="/admin/audio" component={AdminAudio} />
       <Route path="/admin/bookings" component={AdminBookings} />
       <Route path="/admin/contacts" component={AdminContacts} />
       <Route path="/admin/newsletter" component={AdminNewsletter} />

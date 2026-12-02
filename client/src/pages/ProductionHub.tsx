@@ -85,15 +85,12 @@ function ServiceCard({ service, category }: { service: BookingPackage; category:
           {!service.popular && isCustom && (
             <Badge variant="secondary" className="bg-secondary text-secondary-foreground">Custom</Badge>
           )}
-          {!service.popular && !isCustom && service.unit && (
-            <Badge variant="outline" className="bg-background/95 backdrop-blur-sm">{service.unit}</Badge>
-          )}
         </div>
 
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
         <CardHeader className="relative">
-          <CardTitle className="text-xl mb-2">{service.name}</CardTitle>
+          <CardTitle className="text-xl mb-2 pr-24">{service.name}</CardTitle>
           <CardDescription className="text-base">{service.description}</CardDescription>
         </CardHeader>
 
