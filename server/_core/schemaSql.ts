@@ -418,3 +418,13 @@ export const SCHEMA_STATEMENTS: string[] = [
 	CONSTRAINT "users_openId_unique" UNIQUE("openId")
 );`
 ];
+
+/** Column additions applied to databases created by an earlier version. */
+export const SCHEMA_ALTERS: string[] = [
+  `ALTER TABLE "production_services" ADD COLUMN IF NOT EXISTS "slug" varchar(128)`,
+  `ALTER TABLE "production_services" ADD COLUMN IF NOT EXISTS "unit" varchar(64)`,
+  `ALTER TABLE "production_services" ADD COLUMN IF NOT EXISTS "requires_time" boolean DEFAULT false`,
+  `ALTER TABLE "production_services" ADD COLUMN IF NOT EXISTS "popular" boolean DEFAULT false`,
+  `ALTER TABLE "production_services" ADD COLUMN IF NOT EXISTS "is_custom" boolean DEFAULT false`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "production_services_slug_idx" ON "production_services" ("slug")`,
+];

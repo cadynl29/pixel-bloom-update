@@ -9,7 +9,7 @@ import { serveStatic, setupVite } from "./vite";
 import { generateSitemap } from "../sitemap";
 import { getDb } from "../db";
 import { seedIfEmpty } from "../seed";
-import { SCHEMA_STATEMENTS } from "./schemaSql";
+import { SCHEMA_STATEMENTS, SCHEMA_ALTERS } from "./schemaSql";
 import { sql } from "drizzle-orm";
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -39,7 +39,7 @@ async function bootstrapDatabase() {
       console.warn("[DB] DATABASE_URL not set — skipping schema bootstrap");
       return;
     }
-    for (const statement of SCHEMA_STATEMENTS) {
+    for (const statement of [...SCHEMA_STATEMENTS, ...SCHEMA_ALTERS]) {
       await db.execute(sql.raw(statement));
     }
     console.log("[DB] Schema ready");

@@ -16,7 +16,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-muted-foreground text-lg leading-relaxed max-w-md">
-              We create brands that don't compete—they get chosen. From photography and video to music production and digital marketing, we bring your story to life using our proprietary BLOOM Framework.
+              We create brands that don't compete—they get chosen. From photography and video to digital marketing, we bring your story to life using our proprietary BLOOM Framework.
             </p>
             <div className="flex gap-4">
               {[Instagram, Linkedin, Twitter, Facebook].map((Icon, i) => (

@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import { motion } from "framer-motion";
-import { Calendar as CalendarIcon, Clock, CreditCard, CheckCircle2, ArrowLeft } from "lucide-react";
+import { Calendar as CalendarIcon, Clock, CreditCard, CheckCircle2, ArrowLeft, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 import { trpc } from "@/lib/trpc";
 
@@ -19,32 +19,26 @@ const TIME_SLOTS = [
   "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"
 ];
 
-const SERVICE_DETAILS: Record<string, any> = {
-  "photo-studio-rental": { name: "Photography Studio Rental", price: 300, unit: "per hour", requiresTime: true },
-  "brand-personal-shoot": { name: "Brand / Personal Branding Shoot", price: 2000, unit: "", requiresTime: false },
-  "product-photography": { name: "Product Photography", price: 2500, unit: "", requiresTime: false },
-  "corporate-portraits": { name: "Corporate / Business Portraits", price: 1500, unit: "", requiresTime: false },
-  "fashion-editorial": { name: "Fashion / Editorial Shoot", price: 3000, unit: "", requiresTime: false },
-  "event-photography": { name: "Event Photography", price: 2500, unit: "", requiresTime: false },
-  "video-studio-rental": { name: "Video Studio Rental", price: 500, unit: "per hour", requiresTime: true },
-  "brand-story-video": { name: "Brand Story Video", price: 4500, unit: "", requiresTime: false },
-  "social-media-reels": { name: "Social Media Reels Package", price: 2500, unit: "", requiresTime: false },
-  "product-commercial": { name: "Product Commercial Video", price: 3500, unit: "", requiresTime: false },
-  "music-video": { name: "Music Video Production", price: 6500, unit: "", requiresTime: false },
-  "event-video": { name: "Event Video Coverage", price: 3500, unit: "", requiresTime: false },
-  "music-studio-rental": { name: "Dolby Atmos Music Studio Rental", price: 1200, unit: "per hour", requiresTime: true },
-  "recording-session": { name: "Recording Session (Engineer Included)", price: 1500, unit: "per hour", requiresTime: true },
-  "mixing-mastering": { name: "Mixing & Mastering", price: 1800, unit: "per track", requiresTime: false },
-  "jingles-brand-audio": { name: "Jingles & Brand Audio Production", price: 3500, unit: "", requiresTime: false },
-  "voiceover": { name: "Voice-Over Recording", price: 800, unit: "per session", requiresTime: false },
-};
 
 export default function Booking() {
   const [, navigate] = useLocation();
   const params = new URLSearchParams(window.location.search);
-  const serviceId = params.get("service") || "";
+  const serviceParam = params.get("service") || "";
   const category = params.get("category") || "";
-  const serviceDetails = SERVICE_DETAILS[serviceId];
+  const { data: packages, isLoading } = trpc.productionServices.getAll.useQuery({ activeOnly: true });
+  const pkg = (packages ?? []).find(
+    (p) => p.slug === serviceParam || String(p.id) === serviceParam
+  );
+  const serviceId = pkg?.slug ?? serviceParam;
+  const serviceDetails = pkg
+    ? {
+        name: pkg.name,
+        price: pkg.priceGHS ?? 0,
+        priceUSD: pkg.priceUSD ?? 0,
+        unit: pkg.unit ?? "",
+        requiresTime: !!pkg.requiresTime,
+      }
+    : undefined;
 
   const [selectedDate, setSelectedDate] = useState<Date>();
   const [selectedTime, setSelectedTime] = useState<string>("");
@@ -80,7 +74,7 @@ export default function Booking() {
         appointmentTime: selectedTime || "N/A",
         duration: serviceDetails?.requiresTime ? `${hours} hour${hours > 1 ? 's' : ''}` : "N/A",
         priceGHS: totalPrice,
-        priceUSD: 0,
+        priceUSD: serviceDetails?.priceUSD ?? 0,
         currency: "GHS",
         amountPaid: totalPrice,
         customerName: name,
@@ -95,6 +89,18 @@ export default function Booking() {
       setIsProcessing(false);
     }
   };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Navigation variant="dark" />
+        <main className="flex-grow pt-32 flex items-center justify-center">
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   if (!serviceDetails) {
     return (

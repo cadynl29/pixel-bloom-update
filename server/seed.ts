@@ -23,6 +23,79 @@ async function count(table: string): Promise<number> {
   return res.rows?.[0]?.n ?? 0;
 }
 
+
+type BookingSeed = {
+  name: string; slug: string; associatedService: string; priceGHS: number; priceUSD: number;
+  unit?: string; duration?: string; description: string; features: string[];
+  requiresTime?: boolean; popular?: boolean; isCustom?: boolean; sortOrder: number;
+};
+
+const BOOKING_PACKAGES: BookingSeed[] = [
+  // ---- Photography -------------------------------------------------------
+  { name: "Photography Studio Rental", slug: "photo-studio-rental", associatedService: "Photography", priceGHS: 300, priceUSD: 25, unit: "per hour", duration: "1 hour minimum", description: "Professional studio space for your shoots", features: ["Professional lighting setup", "Backdrops available"], requiresTime: true, sortOrder: 10 },
+  { name: "Brand / Personal Branding Shoot", slug: "brand-personal-shoot", associatedService: "Photography", priceGHS: 2000, priceUSD: 170, description: "Studio or location shoot", features: ["10 edited images", "Studio or location options"], popular: true, sortOrder: 20 },
+  { name: "Product Photography", slug: "product-photography", associatedService: "Photography", priceGHS: 2500, priceUSD: 210, description: "Professional product shots", features: ["Up to 8 products", "Clean or styled shots"], popular: true, sortOrder: 30 },
+  { name: "Corporate / Business Portraits", slug: "corporate-portraits", associatedService: "Photography", priceGHS: 1500, priceUSD: 125, description: "Professional headshots and team photos", features: ["1–5 people", "3 edits per person"], sortOrder: 40 },
+  { name: "Fashion / Editorial Shoot", slug: "fashion-editorial", associatedService: "Photography", priceGHS: 3000, priceUSD: 250, description: "Creative fashion photography", features: ["Creative direction included", "Professional styling guidance"], sortOrder: 50 },
+  { name: "Event Photography", slug: "event-photography", associatedService: "Photography", priceGHS: 2500, priceUSD: 210, description: "Capture your special moments", features: ["2–4 hours coverage", "Edited gallery delivery"], popular: true, sortOrder: 60 },
+  { name: "Custom Photography Order", slug: "custom-photography", associatedService: "Photography", priceGHS: 0, priceUSD: 0, description: "Have a unique project? Let's discuss your custom needs", features: ["Tailored to your requirements", "Flexible pricing and packages"], isCustom: true, sortOrder: 70 },
+
+  // ---- Video Production --------------------------------------------------
+  { name: "Video Studio Rental", slug: "video-studio-rental", associatedService: "Video Production", priceGHS: 500, priceUSD: 45, unit: "per hour", duration: "1 hour minimum", description: "Fully equipped video production space", features: ["Lighting setup", "Backdrop & basic grip"], requiresTime: true, sortOrder: 110 },
+  { name: "Brand Story Video", slug: "brand-story-video", associatedService: "Video Production", priceGHS: 4500, priceUSD: 375, description: "60–90 seconds professional brand video", features: ["Concept, filming & editing", "Professional storytelling"], popular: true, sortOrder: 120 },
+  { name: "Social Media Reels Package", slug: "social-media-reels", associatedService: "Video Production", priceGHS: 2500, priceUSD: 210, description: "3 reels (30–45 sec each)", features: ["Platform-optimized content", "Additional reel: GHS 800"], popular: true, sortOrder: 130 },
+  { name: "Product Commercial Video", slug: "product-commercial", associatedService: "Video Production", priceGHS: 3500, priceUSD: 290, description: "Studio or lifestyle shoot", features: ["Professional production", "Fully edited delivery"], sortOrder: 140 },
+  { name: "Event Video Coverage", slug: "event-video", associatedService: "Video Production", priceGHS: 3500, priceUSD: 290, description: "Professional event documentation", features: ["Highlight recap (2–3 min)", "Full coverage available"], sortOrder: 150 },
+  { name: "Custom Video Order", slug: "custom-video", associatedService: "Video Production", priceGHS: 0, priceUSD: 0, description: "Have a unique project? Let's discuss your custom needs", features: ["Tailored to your requirements", "Flexible pricing and packages"], isCustom: true, sortOrder: 160 },
+
+  // ---- Add-ons -----------------------------------------------------------
+  { name: "Extra edited photo", slug: "extra-photo", associatedService: "Add-Ons", priceGHS: 120, priceUSD: 10, unit: "per image", description: "Add another retouched image to your gallery", features: [], sortOrder: 210 },
+  { name: "Additional filming hour", slug: "extra-filming", associatedService: "Add-Ons", priceGHS: 900, priceUSD: 75, unit: "per hour", description: "Extend a video shoot by an hour", features: [], sortOrder: 220 },
+  { name: "Creative direction & concept development", slug: "creative-direction", associatedService: "Add-Ons", priceGHS: 1200, priceUSD: 100, unit: "from", description: "Concept, moodboard and on-set direction", features: [], sortOrder: 230 },
+  { name: "Location scouting & logistics", slug: "location-scouting", associatedService: "Add-Ons", priceGHS: 800, priceUSD: 65, unit: "from", description: "We find and secure the right location", features: [], sortOrder: 240 },
+];
+
+/**
+ * Keeps the Production Hub's booking packages in sync with the site.
+ * Runs on every boot:
+ *  - retires the legacy placeholder packages (including music/audio, which moves to its own company)
+ *  - hides the Music & Audio service and its studio imagery
+ *  - fills production_services with the current package list the first time it is empty
+ * Content edited in the admin panel afterwards is never overwritten.
+ */
+export async function seedBookingPackages(db: any): Promise<void> {
+  await db.execute(sql.raw(
+    `DELETE FROM production_services WHERE slug IS NULL`
+  ));
+  await db.execute(sql.raw(`UPDATE services SET is_active = false WHERE slug = 'music-audio'`));
+  await db.execute(sql.raw(
+    `UPDATE navigation_items SET is_active = false WHERE href IN ('/audio-tracks','/music')`
+  ));
+
+  const existing = await db.execute(sql.raw(`SELECT COUNT(*)::int AS n FROM production_services`));
+  if ((existing.rows?.[0]?.n ?? 0) > 0) return;
+
+  await db.insert(productionServices).values(
+    BOOKING_PACKAGES.map((p) => ({
+      name: p.name,
+      slug: p.slug,
+      associatedService: p.associatedService,
+      description: p.description,
+      priceGHS: p.priceGHS,
+      priceUSD: p.priceUSD,
+      unit: p.unit ?? null,
+      duration: p.duration ?? null,
+      requiresTime: p.requiresTime ?? false,
+      popular: p.popular ?? false,
+      isCustom: p.isCustom ?? false,
+      features: JSON.stringify(p.features),
+      active: true,
+      sortOrder: p.sortOrder,
+    }))
+  );
+  console.log(`[Seed] ${BOOKING_PACKAGES.length} booking packages seeded`);
+}
+
 export async function seedIfEmpty(): Promise<void> {
   const db = await getDb();
   if (!db) {
@@ -42,6 +115,8 @@ export async function seedIfEmpty(): Promise<void> {
     });
     console.log(`[Seed] Admin user created: ${ADMIN_USERNAME}`);
   }
+
+  await seedBookingPackages(db).catch((e) => console.error("[Seed] booking packages", e));
 
   if ((await count("portfolio")) > 0) {
     console.log("[Seed] Content already present, nothing to do");
@@ -85,13 +160,6 @@ export async function seedIfEmpty(): Promise<void> {
       features: JSON.stringify(["UX/UI design", "Web development & CMS", "E-commerce & funnels", "Conversion rate optimisation"]),
       image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1200&h=800&fit=crop",
       active: true, sortOrder: 5,
-    },
-    {
-      title: "Music & Audio", slug: "music-audio", icon: "Music",
-      description: "Original music, sonic branding and studio recording produced in-house — the sound that makes a campaign memorable.",
-      features: JSON.stringify(["Original composition & sonic branding", "Studio recording & mixing", "Voice-over & podcast production", "Audio post for film"]),
-      image: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1200&h=800&fit=crop",
-      active: true, sortOrder: 6,
     },
   ]);
 
@@ -151,7 +219,7 @@ export async function seedIfEmpty(): Promise<void> {
 
   // ---- FAQs ------------------------------------------------------------
   await db.insert(faqs).values([
-    { question: "What services does Pixel Bloom offer?", answer: "We offer brand photography, video production, digital marketing, social media management, web design, brand strategy, music production and studio bookings at our Production Hub in Accra.", category: "General", pageSlug: "home", sortOrder: 1, isActive: true },
+    { question: "What services does Pixel Bloom offer?", answer: "We offer brand photography, video production, digital marketing, social media management, web design, brand strategy and studio bookings at our Production Hub in Accra.", category: "General", pageSlug: "home", sortOrder: 1, isActive: true },
     { question: "Where is Pixel Bloom located?", answer: "We're based at K. Asante Avenue, Westland, Accra, Ghana, and work with clients across West Africa and internationally.", category: "General", pageSlug: "home", sortOrder: 2, isActive: true },
     { question: "How do I book a session with Pixel Bloom?", answer: "Book through our Production Hub page for studio sessions, or use the contact form for campaigns, brand and marketing projects. We'll confirm availability within one business day.", category: "Booking", pageSlug: "home", sortOrder: 3, isActive: true },
     { question: "What is the BLOOM Framework?", answer: "BLOOM is our brand storytelling method: Break the pattern, Locate the pain, Offer reframing, Optimise identity, Move to action. Every project we take on runs through it.", category: "Process", pageSlug: "home", sortOrder: 4, isActive: true },
@@ -209,7 +277,7 @@ export async function seedIfEmpty(): Promise<void> {
 
   // ---- Footer ----------------------------------------------------------
   await db.insert(footerSections).values([
-    { sectionKey: "about", title: "Pixel Bloom", content: "We create brands that don't compete — they get chosen. Photography, video, music and digital marketing from one studio in Accra.", sortOrder: 1, isActive: true },
+    { sectionKey: "about", title: "Pixel Bloom", content: "We create brands that don't compete — they get chosen. Photography, video and digital marketing from one studio in Accra.", sortOrder: 1, isActive: true },
     { sectionKey: "newsletter", title: "Stay in the Loop", content: "Creative production and marketing insights, once a month.", sortOrder: 2, isActive: true },
   ]);
 
@@ -222,12 +290,7 @@ export async function seedIfEmpty(): Promise<void> {
   ]);
 
   // ---- Production hub --------------------------------------------------
-  await db.insert(productionServices).values([
-    { name: "Photography Studio Session", priceGHS: 1800, priceUSD: 150, duration: "2 hours", description: "Cyclorama, lighting rig and an assistant, with a private changing room and hair/makeup area.", associatedService: "Photography", features: JSON.stringify(["Seamless backdrop", "Profoto lighting", "Studio assistant", "Post-production review"]), active: true, sortOrder: 1 },
-    { name: "Video Production Session", priceGHS: 3600, priceUSD: 300, duration: "4 hours", description: "Full video studio with lighting, sound treatment and a crew of two for interviews, product films and social spots.", associatedService: "Video Production", features: JSON.stringify(["Camera & lighting kit", "Sound treatment", "Two-person crew", "Rough cut included"]), active: true, sortOrder: 2 },
-    { name: "Music Recording Session", priceGHS: 2400, priceUSD: 200, duration: "3 hours", description: "Acoustically treated booth, engineer and Pro Tools session — vocals, voice-over or instruments.", associatedService: "Music Production", features: JSON.stringify(["Treated vocal booth", "Recording engineer", "Pro Tools session files", "Rough mix"]), active: true, sortOrder: 3 },
-    { name: "Podcast Recording", priceGHS: 1500, priceUSD: 125, duration: "2 hours", description: "Multi-mic podcast setup with video capture for YouTube and clips cut for social.", associatedService: "Audio", features: JSON.stringify(["Up to 4 mics", "Video capture", "Edited episode", "Social clips"]), active: true, sortOrder: 4 },
-  ]);
+  await seedBookingPackages(db);
 
   // ---- Hero sections ---------------------------------------------------
   await db.insert(heroSections).values([

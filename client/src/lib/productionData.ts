@@ -1,4 +1,4 @@
-import { Camera, Video, Music } from "lucide-react";
+import { Camera, Video } from "lucide-react";
 
 export interface ProductionPackage {
   id: string;
@@ -156,67 +156,4 @@ export const productionServices: Record<string, ProductionService> = {
       }
     ]
   },
-  music: {
-    id: "music",
-    title: "Music & Audio",
-    subtitle: "Sound Design & Scoring",
-    description: "Elevate your visuals with custom sound design, scoring, and audio branding. Our sound engineers create immersive sonic experiences.",
-    icon: Music,
-    color: "text-pink-600",
-    bgColor: "bg-pink-50",
-    heroImage: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&q=80&w=1000",
-    gallery: [
-      "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=800&h=600&fit=crop"
-    ],
-    process: [
-      {
-        title: "Sonic Branding",
-        description: "Defining the auditory identity of your brand."
-      },
-      {
-        title: "Composition",
-        description: "Creating original scores and soundscapes tailored to your visuals."
-      },
-      {
-        title: "Mixing & Mastering",
-        description: "Finalizing the audio to industry standards for all platforms."
-      }
-    ],
-    packages: [
-      {
-        id: "audio-logo",
-        name: "Audio Logo",
-        price: 2990,
-        currency: "₵",
-        duration: "1 Week",
-        description: "A memorable 3-5 second sonic signature for your brand.",
-        features: ["3 Concepts", "Full Usage Rights", "All File Formats", "2 Revisions"],
-        category: "Music & Audio"
-      },
-      {
-        id: "audio-podcast",
-        name: "Podcast Intro",
-        price: 5990,
-        currency: "₵",
-        duration: "2 Weeks",
-        description: "Professional intro and outro music for your podcast.",
-        features: ["Intro & Outro Tracks", "Background Loop", "Voiceover Mixing", "Professional Mastering"],
-        recommended: true,
-        category: "Music & Audio"
-      },
-      {
-        id: "audio-score",
-        name: "Custom Score",
-        price: 14990,
-        currency: "₵",
-        duration: "Custom",
-        description: "Original music scoring for video projects.",
-        features: ["Up to 5 Minutes", "Synced to Picture", "Live Instruments", "Stem Delivery", "Exclusive Rights"],
-        category: "Music & Audio"
-      }
-    ]
-  }
 };

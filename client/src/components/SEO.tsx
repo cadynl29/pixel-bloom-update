@@ -6,7 +6,7 @@ export const DEFAULT_TITLE = "Pixel Bloom | #1 Creative Production & Marketing A
 export const DEFAULT_DESCRIPTION =
   "Pixel Bloom is Ghana's leading creative production and marketing agency in Accra. We deliver award-winning brand photography, cinematic video production, digital marketing, web design, and strategic brand development for businesses across West Africa and beyond. Be Different.";
 export const DEFAULT_KEYWORDS =
-  "creative agency Ghana, production company Accra, brand photography Ghana, video production Accra, digital marketing agency Ghana, web design Ghana, marketing agency Accra, Pixel Bloom, creative production Africa, brand strategy Ghana, commercial photography Ghana, social media marketing Ghana, photography studio Accra, video production company Ghana, branding agency West Africa, content creation Ghana, advertising agency Accra, product photography Ghana, corporate photography Ghana, music production Ghana";
+  "creative agency Ghana, production company Accra, brand photography Ghana, video production Accra, digital marketing agency Ghana, web design Ghana, marketing agency Accra, Pixel Bloom, creative production Africa, brand strategy Ghana, commercial photography Ghana, social media marketing Ghana, photography studio Accra, video production company Ghana, branding agency West Africa, content creation Ghana, advertising agency Accra, product photography Ghana, corporate photography Ghana";
 export const DEFAULT_IMAGE = `${SITE_URL}/logo.png`;
 
 interface SEOProps {
@@ -225,7 +225,6 @@ export function createOrganizationSchema() {
       "Web Design",
       "Brand Strategy",
       "Content Creation",
-      "Music Production",
       "Logo Design",
       "Creative Direction",
     ],
@@ -332,14 +331,6 @@ export function createLocalBusinessSchema() {
             "@type": "Service",
             name: "Brand Strategy",
             description: "Strategic brand identity development, creative direction, and the BLOOM Framework",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Music Production",
-            description: "Professional music recording, mixing, and mastering in our state-of-the-art studio",
           },
         },
       ],

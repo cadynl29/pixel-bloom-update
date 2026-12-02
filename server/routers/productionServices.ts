@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { publicProcedure, router } from '../_core/trpc';
-import { getDb, productionServices, eq, desc } from '../db';
+import { getDb, productionServices, eq, asc } from '../db';
 import { verifyAdminToken } from './adminAuth';
 import { TRPCError } from '@trpc/server';
 
@@ -11,24 +11,60 @@ async function requireAdmin(ctx: any) {
   if (!payload) throw new TRPCError({ code: 'UNAUTHORIZED' });
 }
 
+export function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 120);
+}
+
+const packageInput = {
+  name: z.string().min(1),
+  slug: z.string().optional(),
+  associatedService: z.string().optional(),
+  description: z.string().optional(),
+  priceGHS: z.number().min(0).default(0),
+  priceUSD: z.number().min(0).default(0),
+  unit: z.string().optional(),
+  duration: z.string().optional(),
+  requiresTime: z.boolean().default(false),
+  popular: z.boolean().default(false),
+  isCustom: z.boolean().default(false),
+  features: z.array(z.string()).optional(),
+  active: z.boolean().default(true),
+  sortOrder: z.number().default(0),
+};
+
 export const productionServicesRouter = router({
+  /** All bookable packages. Admin passes activeOnly:false to see hidden ones too. */
   getAll: publicProcedure
     .input(z.object({
       associatedService: z.string().optional(),
-      activeOnly: z.boolean().optional().default(true),
+      activeOnly: z.boolean().default(false),
     }).optional())
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) return [];
-      let query = db.select().from(productionServices);
-      if (input?.activeOnly) {
-        query = query.where(eq(productionServices.active, true)) as any;
-      }
-      const services = await query.orderBy(desc(productionServices.sortOrder));
-      if (input?.associatedService) {
-        return services.filter(s => s.associatedService === input.associatedService);
-      }
-      return services;
+      const rows = await db.select().from(productionServices)
+        .orderBy(asc(productionServices.sortOrder), asc(productionServices.id));
+      return rows.filter(r => {
+        if (input?.activeOnly && !r.active) return false;
+        if (input?.associatedService && r.associatedService !== input.associatedService) return false;
+        return true;
+      });
+    }),
+
+  getBySlug: publicProcedure
+    .input(z.string())
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) return null;
+      const rows = await db.select().from(productionServices)
+        .where(eq(productionServices.slug, input)).limit(1);
+      return rows[0] || null;
     }),
 
   getById: publicProcedure
@@ -41,48 +77,47 @@ export const productionServicesRouter = router({
       return result[0] || null;
     }),
 
+  /** Categories in display order, for building the public tabs. */
+  getCategories: publicProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) return [];
+    const rows = await db.select().from(productionServices)
+      .orderBy(asc(productionServices.sortOrder), asc(productionServices.id));
+    const seen: { key: string; count: number }[] = [];
+    for (const r of rows) {
+      if (!r.active) continue;
+      const key = r.associatedService || 'Other';
+      const found = seen.find(s => s.key === key);
+      if (found) found.count += 1;
+      else seen.push({ key, count: 1 });
+    }
+    return seen;
+  }),
+
   create: publicProcedure
-    .input(z.object({
-      name: z.string().min(1),
-      priceGHS: z.number().min(0),
-      priceUSD: z.number().min(0),
-      duration: z.string().optional(),
-      description: z.string().optional(),
-      associatedService: z.string().optional(),
-      features: z.array(z.string()).optional(),
-      active: z.boolean().default(true),
-      sortOrder: z.number().default(0),
-    }))
+    .input(z.object(packageInput))
     .mutation(async ({ input, ctx }) => {
       await requireAdmin(ctx);
       const db = await getDb();
       if (!db) throw new Error('Database not available');
-      await db.insert(productionServices).values({
-        ...input,
-        features: input.features ? JSON.stringify(input.features) : null,
-      });
-      return { success: true };
+      const { features, slug, ...rest } = input;
+      const rows = await db.insert(productionServices).values({
+        ...rest,
+        slug: slug?.trim() || slugify(input.name),
+        features: features ? JSON.stringify(features) : null,
+      }).returning({ id: productionServices.id });
+      return { success: true, id: rows[0]?.id };
     }),
 
   update: publicProcedure
-    .input(z.object({
-      id: z.number(),
-      name: z.string().min(1).optional(),
-      priceGHS: z.number().min(0).optional(),
-      priceUSD: z.number().min(0).optional(),
-      duration: z.string().optional(),
-      description: z.string().optional(),
-      associatedService: z.string().optional(),
-      features: z.array(z.string()).optional(),
-      active: z.boolean().optional(),
-      sortOrder: z.number().optional(),
-    }))
+    .input(z.object({ id: z.number(), ...packageInput }).partial({ name: true, priceGHS: true, priceUSD: true, requiresTime: true, popular: true, isCustom: true, active: true, sortOrder: true }))
     .mutation(async ({ input, ctx }) => {
       await requireAdmin(ctx);
       const db = await getDb();
       if (!db) throw new Error('Database not available');
-      const { id, features, ...rest } = input;
-      const updateData: any = { ...rest };
+      const { id, features, slug, ...rest } = input;
+      const updateData: any = { ...rest, updatedAt: new Date() };
+      if (slug !== undefined) updateData.slug = slug?.trim() || (input.name ? slugify(input.name) : undefined);
       if (features !== undefined) updateData.features = JSON.stringify(features);
       await db.update(productionServices).set(updateData).where(eq(productionServices.id, id));
       return { success: true };
@@ -101,11 +136,11 @@ export const productionServicesRouter = router({
   getGrouped: publicProcedure.query(async () => {
     const db = await getDb();
     if (!db) return {};
-    const services = await db.select().from(productionServices)
+    const rows = await db.select().from(productionServices)
       .where(eq(productionServices.active, true))
-      .orderBy(desc(productionServices.sortOrder));
-    const grouped: Record<string, typeof services> = {};
-    services.forEach(service => {
+      .orderBy(asc(productionServices.sortOrder));
+    const grouped: Record<string, typeof rows> = {};
+    rows.forEach(service => {
       const key = service.associatedService || 'Other';
       if (!grouped[key]) grouped[key] = [];
       grouped[key].push(service);

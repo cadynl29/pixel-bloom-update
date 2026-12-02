@@ -1,6 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { ArrowRight, CheckCircle2, Camera, Video, Megaphone, Monitor, MessageSquare, Sparkles, ChevronDown, Music } from "lucide-react";
+import { ArrowRight, CheckCircle2, Camera, Video, Megaphone, Monitor, MessageSquare, Sparkles, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
@@ -31,19 +31,6 @@ const services = [
     features: ["Commercial Videos", "Brand Films", "Social Media Content", "Documentaries", "Event Videos", "Animation & Motion Graphics"],
     image: "/images/video-production-service.jpg",
     details: "Whether it's a 15-second social clip or a 5-minute brand film, we bring world-class production standards to every project. Our team handles everything from scripting to post-production.",
-    linkTo: "/production-hub",
-    linkText: "Explore Production Hub"
-  },
-  {
-    id: "music-production",
-    title: "Music Production",
-    subtitle: "Sound That Resonates",
-    description: "Original music, sound design, and audio production that elevates your brand's sonic identity.",
-    icon: Music,
-    color: "from-indigo-500 to-purple-500",
-    features: ["Original Music Composition", "Jingles & Brand Anthems", "Voiceover Recording", "Sound Design", "Audio Mixing & Mastering", "Podcast Production"],
-    image: "/images/music-production-service.jpg",
-    details: "From catchy jingles to full brand anthems, we create audio experiences that stick. Our state-of-the-art studio and talented producers bring your sonic vision to life.",
     linkTo: "/production-hub",
     linkText: "Explore Production Hub"
   },
@@ -108,8 +95,8 @@ export default function ServicesPage() {
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
         title="Creative Services in Ghana | Brand Photography, Video Production, Digital Marketing - Pixel Bloom"
-        description="Pixel Bloom offers Ghana's most comprehensive creative services: brand photography, cinematic video production, digital marketing, social media management, web design, brand strategy, music production, and the BLOOM Framework. Based in Accra, serving West Africa."
-        keywords="creative services Ghana, brand photography Accra, video production Ghana, digital marketing agency Ghana, web design Accra, social media management Ghana, brand strategy Ghana, music production Accra, photography studio Ghana, content creation Ghana, advertising agency Accra, marketing services West Africa"
+        description="Pixel Bloom offers Ghana's most comprehensive creative services: brand photography, cinematic video production, digital marketing, social media management, web design, brand strategy, and the BLOOM Framework. Based in Accra, serving West Africa."
+        keywords="creative services Ghana, brand photography Accra, video production Ghana, digital marketing agency Ghana, web design Accra, social media management Ghana, brand strategy Ghana, photography studio Ghana, content creation Ghana, advertising agency Accra, marketing services West Africa"
         canonical="/services"
         jsonLd={[
           createBreadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }]),
